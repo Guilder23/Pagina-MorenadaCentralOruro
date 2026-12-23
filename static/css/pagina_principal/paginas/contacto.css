@@ -1,0 +1,11 @@
+.pagina-contacto .contact-register { max-width: 960px; }
+.pagina-contacto .contact-register > div { grid-template-columns: minmax(150px, .6fr) minmax(0, 1fr); gap: 32px; padding: 25px 0; }
+.pagina-contacto .contact-register > div > span { color: var(--site-wine); font-weight: 700; }
+.pagina-contacto .contact-register h2 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1rem, 1.7vw, 1.25rem); line-height: 1.6; overflow-wrap: anywhere; }
+.pagina-contacto .contact-register h2 a { color: var(--site-night); text-decoration: underline; text-decoration-color: var(--site-gold); text-underline-offset: 4px; }
+.pagina-contacto .contact-social { gap: 14px 22px; }
+.pagina-contacto .contact-social a { padding: 8px 0; color: var(--site-wine); }
+.pagina-contacto .source-note { font-size: .72rem; }
+@media (max-width: 560px) {
+    .pagina-contacto .contact-register > div { grid-template-columns: 1fr; gap: 8px; }
+}

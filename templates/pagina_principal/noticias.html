@@ -1,0 +1,39 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Noticias · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/noticias.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-news">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Información institucional</p>
+    <h1>Noticias</h1>
+    <p>Comunicaciones generales que constan como publicadas en el sistema institucional.</p>
+</section>
+
+<section class="page-body news-page">
+    <div class="page-section-mark"><span>05</span><span>Actualidad</span></div>
+    <p class="publication-scope">Se muestran avisos publicados para todos y marcados expresamente para difusión pública. Los comunicados por bloque permanecen en el área fraterna.</p>
+    <div class="notice-list">
+        {% for comunicado in comunicados %}
+            <article class="notice-entry">
+                <p class="notice-date">{{ comunicado.fecha_publicacion|date:"d/m/Y" }}</p>
+                <h2>{{ comunicado.titulo }}</h2>
+                <p>{{ comunicado.contenido|linebreaksbr }}</p>
+                {% if comunicado.adjunto %}
+                    <a class="text-link" href="{{ comunicado.adjunto.url }}" download>Descargar adjunto <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>No hay noticias publicadas</h2>
+                <p>Cuando se publiquen comunicaciones generales, aparecerán aquí.</p>
+            </div>
+        {% endfor %}
+    </div>
+    <a class="text-link" href="{% url 'pagina_comunicados' %}">Ver comunicados <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/noticias.js' %}" defer></script>{% endblock %}

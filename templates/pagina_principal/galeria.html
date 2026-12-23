@@ -1,0 +1,39 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Galería · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/galeria.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-gallery">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Archivo visual</p>
+    <h1>Galería</h1>
+    <p>Imágenes de la Morenada Central Oruro y del Carnaval de Oruro, con autoría y licencia identificadas.</p>
+</section>
+
+<section class="page-body gallery-page">
+    <div class="page-section-mark"><span>04</span><span>Registro fotográfico</span></div>
+    <div class="photo-essay">
+        {% for fotografia in fotografias %}
+            <figure class="photo-essay-item">
+                <button class="photo-zoom" type="button" data-gallery-open aria-label="Ampliar fotografía: {{ fotografia.titulo }}">
+                    <img src="{% static fotografia.archivo %}" alt="{{ fotografia.descripcion }}" loading="lazy">
+                </button>
+                <figcaption>
+                    <h2>{{ fotografia.titulo }}</h2>
+                    <p>{{ fotografia.descripcion }}</p>
+                    <small>
+                        Obra: “{{ fotografia.titulo_original }}” · Fotografía: <a href="{{ fotografia.fuente }}" target="_blank" rel="noopener noreferrer">{{ fotografia.autor }}</a>
+                        · <a href="{{ fotografia.fuente }}" target="_blank" rel="noopener noreferrer">Fuente: {{ fotografia.sitio_fuente }}</a>
+                        · <a href="{{ fotografia.licencia_url }}" target="_blank" rel="noopener noreferrer">{{ fotografia.licencia }}</a>
+                        · Imagen redimensionada para esta web.
+                    </small>
+                </figcaption>
+            </figure>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/galeria.js' %}" defer></script>{% endblock %}

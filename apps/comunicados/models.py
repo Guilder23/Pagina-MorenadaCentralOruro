@@ -55,6 +55,11 @@ class Comunicado(models.Model):
         choices=Estado.choices,
         default=Estado.BORRADOR,
     )
+    mostrar_en_sitio_publico = models.BooleanField(
+        default=False,
+        verbose_name="Mostrar en sitio público",
+        help_text="Publica este comunicado general en el sitio institucional.",
+    )
     adjunto = models.FileField(
         upload_to="comunicados/",
         blank=True,
@@ -81,6 +86,15 @@ class Comunicado(models.Model):
             raise ValidationError({"bloque": "Selecciona el bloque destinatario."})
         if self.destinatario == self.Destinatario.TODOS:
             self.bloque = None
+        if (
+            self.mostrar_en_sitio_publico
+            and self.destinatario != self.Destinatario.TODOS
+        ):
+            raise ValidationError({
+                "mostrar_en_sitio_publico": (
+                    "Solo los comunicados dirigidos a todos pueden mostrarse en el sitio público."
+                )
+            })
 
     def __str__(self):
         return self.titulo

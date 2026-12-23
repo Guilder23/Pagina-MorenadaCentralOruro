@@ -1,0 +1,35 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Contacto · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/contacto.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-contact">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Oruro · Bolivia</p>
+    <h1>Contacto</h1>
+    <p>Información institucional y canales oficiales de la fraternidad.</p>
+</section>
+
+<section class="page-body contact-page">
+    <div class="page-section-mark"><span>06</span><span>Canales institucionales</span></div>
+    <div class="contact-register">
+        <div><span>Dirección</span><h2>{{ contacto_oficial.direccion }}</h2></div>
+        <div><span>Correo</span><h2><a href="mailto:{{ contacto_oficial.correo }}">{{ contacto_oficial.correo }}</a></h2></div>
+        <div class="contact-social-row">
+            <span>Redes sociales oficiales</span>
+            <nav class="contact-social" aria-label="Redes sociales oficiales">
+                {% for red in redes_sociales %}
+                    <a href="{{ red.url }}" target="_blank" rel="noopener noreferrer">{{ red.nombre }} <span aria-hidden="true">↗</span></a>
+                {% endfor %}
+            </nav>
+        </div>
+        <div><span>Sitio oficial</span><h2><a href="{{ sitio_oficial }}" target="_blank" rel="noopener noreferrer">morenadacentral.com.bo ↗</a></h2></div>
+        <div><span>Consulta para fraternos</span><h2><a href="{% url 'consulta' %}">Consultar habilitación ↗</a></h2></div>
+    </div>
+    <p class="source-note">Dirección, correo y canales verificados en el <a href="{{ sitio_oficial }}" target="_blank" rel="noopener noreferrer">sitio oficial de la Fraternidad Morenada Central Oruro</a>.</p>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/contacto.js' %}" defer></script>{% endblock %}

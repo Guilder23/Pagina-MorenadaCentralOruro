@@ -1,0 +1,18 @@
+.pagina-inicio .cover-content { max-width: 760px; }
+.pagina-inicio .cover h1 { max-width: 760px; text-wrap: balance; }
+.pagina-inicio .home-intro { color: var(--site-white); background: var(--site-night); }
+.pagina-inicio .eyebrow-dark { color: var(--site-gold); }
+.pagina-inicio .home-intro h2 { color: var(--site-gold); }
+.pagina-inicio .home-intro > p { color: rgba(255,255,255,.82); }
+.pagina-inicio .home-index a { min-height: 100px; transition: background-color .2s ease, transform .2s ease; }
+.pagina-inicio .home-index a:hover { background: rgba(6,43,69,.055); transform: translateY(-2px); }
+.pagina-inicio .home-index a > span { color: var(--site-wine); font-weight: 700; }
+.pagina-inicio .home-index b { color: var(--site-wine); }
+.pagina-inicio .home-social { border-top: 1px solid rgba(255,255,255,.16); }
+.pagina-inicio .cover-caption a { text-decoration-thickness: 1px; }
+body[data-page-enhanced="inicio"] .home-intro h2 { animation: home-enter .55s ease both; }
+@keyframes home-enter { from { opacity: .35; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+    .pagina-inicio .home-index a { min-height: 92px; }
+    .pagina-inicio .cover-caption { max-width: calc(100% - 40px); }
+}

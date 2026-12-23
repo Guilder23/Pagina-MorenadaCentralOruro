@@ -1,0 +1,41 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Descargas · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/descargas.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-institution">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Biblioteca institucional</p>
+    <h1>Descargas</h1>
+    <p>Documentos y archivos publicados desde el sistema de la fraternidad.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>12</span><span>Biblioteca digital</span></div>
+    <div class="download-register">
+        {% for descarga in descargas %}
+            <article class="download-entry">
+                <span class="download-kind">{{ descarga.get_tipo_display }}</span>
+                <div>
+                    <h2>{{ descarga.nombre }}</h2>
+                    <p>{{ descarga.descripcion|linebreaksbr }}</p>
+                </div>
+                {% if descarga.archivo %}
+                    <a class="text-link" href="{{ descarga.archivo.url }}" download>Descargar <span aria-hidden="true">↓</span></a>
+                {% else %}
+                    <span class="download-pending">Archivo no disponible</span>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Sin archivos disponibles</h2>
+                <p>Los documentos y audios se mostrarán cuando estén registrados en el sistema.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/descargas.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Historia · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/historia.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-history">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Memoria institucional</p>
+    <h1>Historia</h1>
+    <p>Relatos y antecedentes de la Fraternidad Morenada Central de Oruro, desde el archivo institucional.</p>
+</section>
+
+<section class="page-body history-page">
+    <div class="page-section-mark"><span>01</span><span>Archivo histórico</span></div>
+    <div class="history-records">
+        {% for historia in historias %}
+            <article class="history-record">
+                <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                <div>
+                    <h2>{{ historia.titulo }}</h2>
+                    <p>{{ historia.descripcion|truncatechars:3000|linebreaksbr }}</p>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Relato histórico en preparación</h2>
+                <p>La cronología y los antecedentes se incorporarán cuando el archivo institucional esté validado.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/historia.js' %}" defer></script>{% endblock %}

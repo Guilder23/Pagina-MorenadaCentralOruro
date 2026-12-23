@@ -4,7 +4,7 @@ from . import views
 
 
 urlpatterns = [
-    path("historia/", views.listar_historias, name="listar_historias"),
+    path("gestion/historias/", views.listar_historias, name="listar_historias"),
     path("historia/crear/", views.crear_historia, name="crear_historia"),
     path("historia/<int:id>/detalle/", views.detalle_historia, name="detalle_historia"),
     path("historia/<int:id>/editar/", views.editar_historia, name="editar_historia"),

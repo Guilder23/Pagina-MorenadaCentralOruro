@@ -10,9 +10,9 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/login/", InicioSesionView.as_view(template_name="registration/login.html"), name="login"),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("", include("apps.inicio.urls")),
     path("", include("apps.danzarines.urls")),
     path("", include("apps.bloques.urls")),
-    path("", include("apps.inicio.urls")),
     path("", include("apps.historia.urls")),
     path("", include("apps.presidentes.urls")),
     # Incorpora las rutas del CRUD de personajes al sitio.

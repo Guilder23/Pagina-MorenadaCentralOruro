@@ -1,0 +1,17 @@
+.pagina-directorio .directory-register { max-width: 1120px; }
+.pagina-directorio .directory-term { padding: 38px 0; }
+.pagina-directorio .directory-term > header h2 { color: var(--site-night); font-size: clamp(2.2rem, 4vw, 3.1rem); }
+.pagina-directorio .directory-section { grid-template-columns: minmax(190px, .72fr) minmax(0, 1fr); gap: 42px; padding: 26px 0; }
+.pagina-directorio .directory-section h3 { color: var(--site-wine); }
+.pagina-directorio .directory-section li { min-height: 68px; }
+.pagina-directorio .directory-section li img { flex: 0 0 auto; border-radius: 50%; }
+.pagina-directorio .directory-section li strong { font-size: .72rem; }
+.pagina-directorio .directory-section li small { font-size: .68rem; }
+body[data-page-enhanced="directorio"] .directory-term { animation: archive-enter .4s ease both; }
+@media (max-width: 760px) {
+    .pagina-directorio .directory-section { grid-template-columns: 1fr; gap: 14px; }
+    .pagina-directorio .directory-section ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+    .pagina-directorio .directory-section ul { grid-template-columns: 1fr; }
+}

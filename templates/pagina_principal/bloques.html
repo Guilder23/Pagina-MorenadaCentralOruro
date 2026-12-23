@@ -1,0 +1,34 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Bloques · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/bloques.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-institution">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Organización fraterna</p>
+    <h1>Bloques</h1>
+    <p>Bloques habilitados registrados en la fraternidad.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>10</span><span>Registro institucional</span></div>
+    <div class="block-register">
+        {% for bloque in bloques %}
+            <article>
+                <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                <h2>{{ bloque.nombre }}</h2>
+                {% if bloque.descripcion %}<p>{{ bloque.descripcion|linebreaksbr }}</p>{% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>No hay bloques habilitados</h2>
+                <p>Los bloques habilitados aparecerán aquí cuando estén registrados.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/bloques.js' %}" defer></script>{% endblock %}

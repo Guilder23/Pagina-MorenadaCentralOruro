@@ -77,7 +77,12 @@
                     </select>
                     {% if errores.estado %}<small class="campo-error">{{ errores.estado }}</small>{% endif %}
                 </div>
-                <div class="crud-note"><i class="fas fa-info-circle"></i><div><strong>Visibilidad</strong><p>Los danzarines solo verán comunicados publicados y dirigidos a todos o a su bloque.</p></div></div>
+                <div class="form-group comunicado-publico-control">
+                    <label><input type="checkbox" name="mostrar_en_sitio_publico" value="1" {% if datos.mostrar_en_sitio_publico %}checked{% endif %}> Mostrar en el sitio público</label>
+                    <small>Solo se permite para comunicados generales. El aviso debe estar publicado.</small>
+                    {% if errores.mostrar_en_sitio_publico %}<small class="campo-error">{{ errores.mostrar_en_sitio_publico }}</small>{% endif %}
+                </div>
+                <div class="crud-note"><i class="fas fa-info-circle"></i><div><strong>Visibilidad</strong><p>Los comunicados para un bloque permanecen en el área fraterna. Activa la casilla solo para avisos aprobados para el público.</p></div></div>
             </div>
         </section>
     </aside>

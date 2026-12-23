@@ -1,0 +1,58 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Directorio · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/directorio.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-institution">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Organización institucional</p>
+    <h1>Directorio</h1>
+    <p>Gestiones, secciones y cargos registrados en el directorio institucional.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>14</span><span>Gestiones y cargos</span></div>
+    <div class="directory-register">
+        {% for gestion in directorios %}
+            <section class="directory-term">
+                <header>
+                    <p class="record-period">{% if gestion.inicio_gestion %}{{ gestion.inicio_gestion }}{% endif %}{% if gestion.fin_gestion %} – {{ gestion.fin_gestion }}{% endif %}</p>
+                    <h2>{{ gestion.nombre }}</h2>
+                    {% if gestion.frente_ganador %}<p>{{ gestion.frente_ganador }}</p>{% endif %}
+                    {% if gestion.foto %}<img class="directory-term-photo" src="{{ gestion.foto.url }}" alt="Imagen de {{ gestion.nombre }}" loading="lazy">{% endif %}
+                </header>
+                {% for seccion in gestion.secciones %}
+                    <section class="directory-section">
+                        <div>
+                            <h3>{{ seccion.nombre }}</h3>
+                            {% if seccion.descripcion %}<p>{{ seccion.descripcion|linebreaksbr }}</p>{% endif %}
+                            {% if seccion.foto %}<img class="directory-section-photo" src="{{ seccion.foto.url }}" alt="Imagen de {{ seccion.nombre }}" loading="lazy">{% endif %}
+                        </div>
+                        <ul>
+                            {% for persona in seccion.personas %}
+                                <li>
+                                    {% if persona.foto %}<img src="{{ persona.foto.url }}" alt="" loading="lazy">{% endif %}
+                                    <span><strong>{{ persona.cargo }}</strong><small>{{ persona.nombre }}</small></span>
+                                </li>
+                            {% empty %}
+                                <li class="directory-empty">Sin cargos registrados en esta sección.</li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% empty %}
+                    <p class="empty-note">Esta gestión aún no tiene secciones registradas.</p>
+                {% endfor %}
+            </section>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Sin directorios registrados</h2>
+                <p>La información se mostrará cuando esté incorporada al sistema institucional.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/directorio.js' %}" defer></script>{% endblock %}

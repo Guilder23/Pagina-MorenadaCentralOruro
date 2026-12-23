@@ -400,10 +400,14 @@ class GestionDanzarinesTests(TestCase):
         self.assertFalse(data["habilitado"])
         self.assertEqual(data["estado"], "INHABILITADO")
 
-    def test_raiz_es_la_consulta_publica(self):
+    def test_raiz_muestra_la_portada_y_consulta_conserva_su_ruta_publica(self):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, 'id="formConsulta"')
+        self.assertContains(r, "Fraternidad")
+        self.assertContains(r, reverse("pagina_galeria"))
+        consulta = self.client.get(reverse("consulta"))
+        self.assertEqual(consulta.status_code, 200)
+        self.assertContains(consulta, 'id="formConsulta"')
         self.assertNotContains(self.client.get(reverse("login")), 'id="formConsulta"')
 
     def test_login_muestra_enlace_de_consulta_y_errores(self):

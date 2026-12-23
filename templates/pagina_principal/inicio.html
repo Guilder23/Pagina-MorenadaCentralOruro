@@ -1,0 +1,85 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Inicio · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/inicio.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="cover" aria-labelledby="cover-title" data-cover-carousel>
+    <div class="cover-slides" aria-hidden="true">
+        {% for fotografia in fotografias_portada %}
+            <img class="cover-slide{% if forloop.first %} is-active{% endif %}" src="{% static fotografia.archivo %}" alt="" data-cover-slide="true" data-title="{{ fotografia.titulo }}" data-author="{{ fotografia.autor }}" data-source="{{ fotografia.fuente }}" data-license="{{ fotografia.licencia }}" data-license-url="{{ fotografia.licencia_url }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        {% endfor %}
+    </div>
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="cover-ornament" aria-hidden="true">
+        <img src="{% static 'media/logo.png' %}" alt="">
+    </div>
+    <div class="cover-content">
+        <p class="cover-eyebrow"><span></span> Oruro · Bolivia</p>
+        <h1 id="cover-title">Fraternidad<br><em>Morenada Central</em><br>de Oruro</h1>
+        <p class="cover-description">Una fraternidad que celebra la tradición, la danza y la memoria cultural de Oruro.</p>
+        <div class="cover-actions">
+            <a class="cover-button" href="{% url 'pagina_historia' %}">Conocer la historia <span aria-hidden="true">↗</span></a>
+            <a class="cover-secondary" href="{% url 'pagina_galeria' %}">Explorar la galería</a>
+        </div>
+    </div>
+    <div class="cover-caption">
+        <span>Archivo visual · Carnaval de Oruro</span>
+        <strong data-cover-title>{{ fotografia_portada.titulo }}</strong>
+        <small>
+            Foto: <a data-cover-author href="{{ fotografia_portada.fuente }}" target="_blank" rel="noopener noreferrer">{{ fotografia_portada.autor }}</a>
+            · <a data-cover-license href="{{ fotografia_portada.licencia_url }}" target="_blank" rel="noopener noreferrer">{{ fotografia_portada.licencia }}</a>
+            · Redimensionada para la web
+        </small>
+    </div>
+    <div class="cover-carousel-controls" role="group" aria-label="Controles del carrusel de portada" hidden>
+        <button class="cover-carousel-toggle" type="button" data-cover-toggle aria-label="Pausar carrusel" aria-pressed="false" title="Pausar carrusel">
+            <i class="fas fa-pause" aria-hidden="true"></i>
+        </button>
+        <div class="cover-carousel-dots">
+            {% for fotografia in fotografias_portada %}
+                <button class="cover-carousel-dot" type="button" data-cover-slide-to="{{ forloop.counter0 }}" aria-label="Mostrar imagen {{ forloop.counter }}: {{ fotografia.titulo }}" title="{{ fotografia.titulo }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+            {% endfor %}
+        </div>
+    </div>
+    <a class="cover-scroll" href="{% url 'pagina_historia' %}" aria-label="Continuar a Historia">↓</a>
+</section>
+
+<section class="home-intro">
+    <div class="eyebrow-dark">Fraternidad Morenada Central</div>
+    <h2>Tradición, danza<br>y memoria viva.</h2>
+    <p>Conoce la historia, la organización y las expresiones culturales de la fraternidad a través de su archivo institucional.</p>
+</section>
+
+<nav class="home-index" aria-label="Explorar las páginas institucionales">
+    <a href="{% url 'pagina_historia' %}"><span>01</span><strong>Historia</strong><small>Trayectoria y memoria</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_presidentes' %}"><span>02</span><strong>Presidentes</strong><small>Gestiones registradas</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_personajes' %}"><span>03</span><strong>Personajes</strong><small>Memoria y representación</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_conjuntos' %}"><span>04</span><strong>Conjuntos</strong><small>Conjuntos afiliados</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_bloques' %}"><span>05</span><strong>Bloques</strong><small>Organización fraterna</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_directorio' %}"><span>06</span><strong>Directorio</strong><small>Organización institucional</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_galeria' %}"><span>07</span><strong>Galería</strong><small>Archivo fotográfico</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_noticias' %}"><span>08</span><strong>Noticias</strong><small>Actualidad institucional</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_comunicados' %}"><span>09</span><strong>Comunicados</strong><small>Información pública</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_cancionero' %}"><span>10</span><strong>Cancionero</strong><small>Repertorio musical</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_descargas' %}"><span>11</span><strong>Descargas</strong><small>Documentos y archivos</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_contacto' %}"><span>12</span><strong>Contacto</strong><small>Canales oficiales</small><b aria-hidden="true">↗</b></a>
+</nav>
+
+<section class="home-social" aria-labelledby="home-social-title">
+    <div>
+        <p class="page-eyebrow">Canales oficiales</p>
+        <h2 id="home-social-title">La fraternidad en redes</h2>
+    </div>
+    <nav class="social-register" aria-label="Redes sociales oficiales">
+        {% for red in redes_sociales %}
+            <a href="{{ red.url }}" target="_blank" rel="noopener noreferrer">
+                <span>{{ red.nombre }}</span><b aria-hidden="true">↗</b>
+            </a>
+        {% endfor %}
+    </nav>
+</section>
+{% endblock %}
+
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/inicio.js' %}" defer></script>{% endblock %}

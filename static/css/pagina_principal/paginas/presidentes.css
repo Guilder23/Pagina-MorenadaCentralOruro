@@ -1,0 +1,12 @@
+.pagina-presidentes .president-timeline { max-width: 1050px; }
+.pagina-presidentes .president-entry { grid-template-columns: 50px minmax(150px, 250px) minmax(0, 1fr); gap: 28px; padding: 34px 0; }
+.pagina-presidentes .president-entry img { max-height: 270px; aspect-ratio: 4 / 5; object-fit: cover; }
+.pagina-presidentes .president-entry h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.pagina-presidentes .record-period { color: var(--site-wine) !important; }
+body[data-page-enhanced="presidentes"] .president-entry { animation: archive-enter .4s ease both; }
+@media (max-width: 560px) {
+    .pagina-presidentes .president-entry { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+    .pagina-presidentes .president-entry img,
+    .pagina-presidentes .president-entry > div { grid-column: 2; }
+    .pagina-presidentes .president-entry img { width: min(100%, 240px); }
+}

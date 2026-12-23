@@ -1,0 +1,43 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Conjuntos · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/conjuntos.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-culture">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Organización cultural</p>
+    <h1>Conjuntos</h1>
+    <p>Conjuntos afiliados registrados en el sistema institucional.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>09</span><span>Registro de conjuntos</span></div>
+    <div class="ensemble-list">
+        {% for conjunto in conjuntos %}
+            <article class="ensemble-entry{% if not conjunto.foto %} no-photo{% endif %}">
+                <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                {% if conjunto.foto %}
+                    <img src="{{ conjunto.foto.url }}" alt="Imagen de {{ conjunto.nombre }}" loading="lazy">
+                {% endif %}
+                <div>
+                    <p class="record-period">Orden {{ conjunto.orden }}</p>
+                    <h2>{{ conjunto.nombre }}</h2>
+                    <p>{{ conjunto.historia|linebreaksbr }}</p>
+                    {% if conjunto.enlace %}
+                        <a class="text-link" href="{{ conjunto.enlace }}" target="_blank" rel="noopener noreferrer">Sitio o canal del conjunto <span aria-hidden="true">↗</span></a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Sin conjuntos registrados</h2>
+                <p>Los conjuntos afiliados aparecerán aquí cuando se incorporen al sistema.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/conjuntos.js' %}" defer></script>{% endblock %}

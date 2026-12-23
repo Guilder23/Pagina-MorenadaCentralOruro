@@ -1,0 +1,10 @@
+.pagina-historia .history-records { position: relative; }
+.pagina-historia .history-record { grid-template-columns: 58px minmax(0, 1fr); gap: 20px; }
+.pagina-historia .history-record > div { max-width: 900px; }
+.pagina-historia .history-record h2 { color: var(--site-night); }
+.pagina-historia .history-record p { font-size: clamp(.94rem, 1.15vw, 1.05rem); line-height: 1.9; }
+.pagina-historia .record-index { color: var(--site-wine); }
+body[data-page-enhanced="historia"] .history-record { animation: archive-enter .4s ease both; }
+@media (max-width: 560px) {
+    .pagina-historia .history-record { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+}

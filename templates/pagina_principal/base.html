@@ -1,0 +1,138 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block titulo %}Fraternidad Morenada Central de Oruro{% endblock %}
+{% block body_class %}sitio-publico pagina-{{ seccion_actual }}{% if pagina_portada %} pagina-portada{% endif %}{% endblock %}
+
+{% block estilos_extra %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/pagina_principal/sitio.css' %}">
+{% endblock %}
+
+{% block contenido %}
+<a class="skip-link" href="#contenido-pagina">Saltar al contenido</a>
+
+<header class="site-header{% if pagina_portada %} site-header-cover{% endif %}">
+    <div class="header-upper">
+        <a class="site-brand" href="{% url 'pagina_principal' %}" aria-label="Morenada Central de Oruro, inicio">
+            <img src="{% static 'media/logo.png' %}" alt="">
+            <span class="brand-wordmark">Morenada Central</span>
+            <span class="brand-location">Oruro · Bolivia</span>
+        </a>
+        <div class="header-utilities">
+            <span class="utility-location">Fraternidad Morenada Central de Oruro</span>
+            <a href="{% url 'consulta' %}">Consulta de habilitación</a>
+            <a class="utility-member" href="{% url 'login' %}">Área fraterna <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+    <div class="header-lower">
+        <nav class="site-nav" aria-label="Navegación principal">
+            <a href="{% url 'pagina_principal' %}" {% if seccion_actual == 'inicio' %}aria-current="page"{% endif %}>Inicio</a>
+            <details class="nav-dropdown">
+                <summary>Institución <span aria-hidden="true"></span></summary>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'pagina_historia' %}">Historia</a>
+                    <a href="{% url 'pagina_presidentes' %}">Presidentes</a>
+                    <a href="{% url 'pagina_directorio' %}">Directorio</a>
+                </div>
+            </details>
+            <details class="nav-dropdown">
+                <summary>Fraternidad <span aria-hidden="true"></span></summary>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'pagina_personajes' %}">Personajes</a>
+                    <a href="{% url 'pagina_conjuntos' %}">Conjuntos</a>
+                    <a href="{% url 'pagina_bloques' %}">Bloques</a>
+                    <a href="{% url 'pagina_galeria' %}">Galería</a>
+                </div>
+            </details>
+            <details class="nav-dropdown">
+                <summary>Archivo y actualidad <span aria-hidden="true"></span></summary>
+                <div class="nav-dropdown-menu">
+                    <a href="{% url 'pagina_cancionero' %}">Cancionero</a>
+                    <a href="{% url 'pagina_descargas' %}">Descargas</a>
+                    <a href="{% url 'pagina_noticias' %}">Noticias</a>
+                    <a href="{% url 'pagina_comunicados' %}">Comunicados</a>
+                </div>
+            </details>
+            <a href="{% url 'pagina_contacto' %}" {% if seccion_actual == 'contacto' %}aria-current="page"{% endif %}>Contacto</a>
+        </nav>
+        <details class="mobile-nav">
+            <summary aria-label="Abrir navegación">Menú <span aria-hidden="true">＋</span></summary>
+            <nav aria-label="Navegación móvil">
+                <a href="{% url 'pagina_principal' %}">Inicio</a>
+                <a href="{% url 'pagina_historia' %}">Historia</a>
+                <a href="{% url 'pagina_presidentes' %}">Presidentes</a>
+                <a href="{% url 'pagina_personajes' %}">Personajes</a>
+                <a href="{% url 'pagina_conjuntos' %}">Conjuntos</a>
+                <a href="{% url 'pagina_bloques' %}">Bloques</a>
+                <a href="{% url 'pagina_galeria' %}">Galería</a>
+                <a href="{% url 'pagina_cancionero' %}">Cancionero</a>
+                <a href="{% url 'pagina_descargas' %}">Descargas</a>
+                <a href="{% url 'pagina_noticias' %}">Noticias</a>
+                <a href="{% url 'pagina_comunicados' %}">Comunicados</a>
+                <a href="{% url 'pagina_directorio' %}">Directorio</a>
+                <a href="{% url 'pagina_contacto' %}">Contacto</a>
+                <a href="{% url 'consulta' %}">Consulta de habilitación</a>
+                <a href="{% url 'login' %}">Área fraterna</a>
+            </nav>
+        </details>
+    </div>
+</header>
+
+<div id="contenido-pagina" class="public-page-content">
+    {% block pagina_contenido %}{% endblock %}
+</div>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer">
+    <div class="footer-main">
+        <a class="footer-brand" href="{% url 'pagina_principal' %}">
+            <span class="footer-brand-copy">
+                <span class="footer-wordmark">Morenada Central de Oruro</span>
+                <span class="footer-location">Oruro · Bolivia</span>
+            </span>
+        </a>
+        <section class="footer-section" aria-labelledby="footer-social-title">
+            <h2 class="footer-heading" id="footer-social-title">Redes oficiales</h2>
+            <nav class="footer-social" aria-label="Redes sociales oficiales">
+                {% for red in redes_sociales %}
+                    <a class="footer-social-link" href="{{ red.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ red.nombre }} (abre en una pestaña nueva)" title="{{ red.nombre }}">
+                        {% with nombre_red=red.nombre|lower %}
+                            {% if nombre_red == "facebook" %}
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            {% elif nombre_red == "instagram" %}
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                            {% elif nombre_red == "tiktok" %}
+                                <i class="fab fa-tiktok" aria-hidden="true"></i>
+                            {% elif nombre_red == "youtube" %}
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
+                            {% else %}
+                                <i class="fas fa-link" aria-hidden="true"></i>
+                            {% endif %}
+                        {% endwith %}
+                    </a>
+                {% endfor %}
+            </nav>
+        </section>
+        <nav class="footer-links" aria-label="Enlaces institucionales">
+            <a href="{{ sitio_oficial }}" target="_blank" rel="noopener noreferrer" aria-label="Sitio oficial (abre en una pestaña nueva)" title="Sitio oficial">
+                <i class="fas fa-globe-americas" aria-hidden="true"></i>
+            </a>
+            <a href="{% url 'login' %}" aria-label="Área fraterna" title="Área fraterna">
+                <i class="fas fa-user-circle" aria-hidden="true"></i>
+            </a>
+        </nav>
+    </div>
+    <div class="footer-bottom">
+        <p class="footer-photo-credit">
+            <i class="fas fa-camera" aria-hidden="true"></i>
+            <span>Fotografías: {% for fotografia in creditos_fotograficos %}<a href="{{ fotografia.fuente }}" target="_blank" rel="noopener noreferrer">{{ fotografia.titulo }} — {{ fotografia.autor }}</a> (<a href="{{ fotografia.licencia_url }}" target="_blank" rel="noopener noreferrer">{{ fotografia.licencia }}</a>){% if not forloop.last %} · {% endif %}{% endfor %}. Imágenes redimensionadas.</span>
+        </p>
+    </div>
+</footer>
+{% endblock %}
+
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/sitio.js' %}" defer></script>{% endblock %}

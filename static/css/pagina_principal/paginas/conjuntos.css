@@ -1,0 +1,12 @@
+.pagina-conjuntos .ensemble-list { max-width: 1120px; }
+.pagina-conjuntos .ensemble-entry { grid-template-columns: 44px minmax(160px, 250px) minmax(0, 1fr); gap: 26px; padding: 34px 0; }
+.pagina-conjuntos .ensemble-entry img { aspect-ratio: 4 / 3; object-fit: cover; }
+.pagina-conjuntos .ensemble-entry h2 { font-size: clamp(1.85rem, 3vw, 2.6rem); }
+.pagina-conjuntos .ensemble-entry > div > p:not(.record-period) { font-size: .88rem; line-height: 1.85; }
+body[data-page-enhanced="conjuntos"] .ensemble-entry { animation: archive-enter .4s ease both; }
+@media (max-width: 560px) {
+    .pagina-conjuntos .ensemble-entry { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+    .pagina-conjuntos .ensemble-entry img,
+    .pagina-conjuntos .ensemble-entry > div { grid-column: 2; }
+    .pagina-conjuntos .ensemble-entry img { width: min(100%, 280px); }
+}

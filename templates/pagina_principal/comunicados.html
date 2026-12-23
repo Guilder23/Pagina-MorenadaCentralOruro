@@ -1,0 +1,38 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Comunicados · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/comunicados.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-news">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Información institucional</p>
+    <h1>Comunicados</h1>
+    <p>Avisos generales publicados en el sistema institucional.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>13</span><span>Comunicaciones oficiales</span></div>
+    <p class="publication-scope">Se muestran comunicados publicados para todos y marcados expresamente para difusión pública. Los avisos por bloque y los borradores permanecen en el área fraterna.</p>
+    <div class="notice-list">
+        {% for comunicado in comunicados %}
+            <article class="notice-entry">
+                <p class="notice-date">{{ comunicado.fecha_publicacion|date:"d/m/Y" }}</p>
+                <h2>{{ comunicado.titulo }}</h2>
+                <p>{{ comunicado.contenido|linebreaksbr }}</p>
+                {% if comunicado.adjunto %}
+                    <a class="text-link" href="{{ comunicado.adjunto.url }}" download>Descargar adjunto <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>No hay comunicados generales publicados</h2>
+                <p>Los comunicados generales aparecerán aquí cuando se publiquen en el sistema.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/comunicados.js' %}" defer></script>{% endblock %}

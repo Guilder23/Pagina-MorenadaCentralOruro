@@ -1,0 +1,32 @@
+.pagina-cancionero .song-register { max-width: 1040px; }
+.pagina-cancionero .song-link { display: grid; grid-template-columns: 50px 1fr 24px; gap: 14px; align-items: center; min-height: 76px; }
+.pagina-cancionero .song-link:hover .song-heading strong { color: var(--site-wine); }
+.pagina-cancionero .song-link:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 4px; }
+.pagina-cancionero .song-toggle { color: var(--site-wine); }
+.pagina-cancionero .song-toggle { transition: transform .2s ease; }
+.pagina-cancionero .song-link:hover .song-toggle { transform: translate(2px, -2px); }
+body[data-page-enhanced="cancionero"] .song-entry { animation: archive-enter .35s ease both; }
+
+.pagina-letra-cancion {
+    --site-night: #062b45;
+    --site-wine: #174963;
+    --site-gold: #f4bd43;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(24px, 6vw, 72px) 20px;
+    color: #162a38;
+    background: #f7f5ef;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+.pagina-letra-cancion .song-reading { max-width: 760px; margin: 0 auto; }
+.pagina-letra-cancion .song-back { display: inline-block; margin-bottom: 36px; color: var(--site-wine); font-size: .9rem; }
+.pagina-letra-cancion .song-back:hover { color: var(--site-night); text-decoration: underline; }
+.pagina-letra-cancion a:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 4px; }
+.pagina-letra-cancion .song-reading h1 { margin-bottom: 8px; color: var(--site-night); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.5rem, 7vw, 4rem); line-height: 1.05; }
+.pagina-letra-cancion .song-lyrics { font-size: clamp(1rem, 2vw, 1.12rem); line-height: 1.9; overflow-wrap: anywhere; white-space: pre-line; }
+.pagina-letra-cancion .song-lyrics p,
+.pagina-letra-cancion .song-lyrics div,
+.pagina-letra-cancion .song-lyrics blockquote { margin: 0 0 1.35em; }
+.pagina-letra-cancion .song-lyrics ul,
+.pagina-letra-cancion .song-lyrics ol { padding-left: 1.5em; }
+.pagina-letra-cancion .song-lyrics a { color: var(--site-wine); text-decoration: underline; }

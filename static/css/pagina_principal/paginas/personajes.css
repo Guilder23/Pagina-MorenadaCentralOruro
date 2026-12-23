@@ -1,0 +1,13 @@
+.pagina-personajes .character-archive { gap: 50px 38px; }
+.pagina-personajes .character-entry { padding-top: 24px; }
+.pagina-personajes .character-entry img { aspect-ratio: 4 / 5; object-position: center 30%; }
+.pagina-personajes .character-entry h2 { color: var(--site-night); }
+.pagina-personajes .character-entry p { font-size: .88rem; line-height: 1.85; }
+body[data-page-enhanced="personajes"] .character-entry { animation: archive-enter .4s ease both; }
+@media (max-width: 640px) {
+    .pagina-personajes .character-entry { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); }
+}
+@media (max-width: 460px) {
+    .pagina-personajes .character-entry { grid-template-columns: 1fr; }
+    .pagina-personajes .character-entry img { width: min(100%, 320px); }
+}

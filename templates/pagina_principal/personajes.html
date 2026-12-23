@@ -1,0 +1,39 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Personajes · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/personajes.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-culture">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Personajes de la fraternidad</p>
+    <h1>Personajes</h1>
+    <p>Relatos y representaciones culturales registrados por la institución.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>08</span><span>Archivo de personajes</span></div>
+    <div class="character-archive">
+        {% for personaje in personajes %}
+            <article class="character-entry{% if not personaje.foto %} no-photo{% endif %}">
+                {% if personaje.foto %}
+                    <img src="{{ personaje.foto.url }}" alt="Imagen de {{ personaje.nombre }}" loading="lazy">
+                {% endif %}
+                <div>
+                    <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <h2>{{ personaje.nombre }}</h2>
+                    <p>{{ personaje.historia|linebreaksbr }}</p>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Sin personajes registrados</h2>
+                <p>La información aparecerá aquí cuando se incorpore al sistema.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/personajes.js' %}" defer></script>{% endblock %}

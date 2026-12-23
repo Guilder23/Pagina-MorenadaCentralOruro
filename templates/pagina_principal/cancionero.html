@@ -1,0 +1,39 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Cancionero · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/cancionero.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-culture">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Archivo musical</p>
+    <h1>Cancionero</h1>
+    <p>Letras y registros de audio habilitados para consulta pública.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>11</span><span>Repertorio</span></div>
+    <div class="song-register">
+        {% for cancion in canciones %}
+            <article class="song-entry">
+                <a class="song-link" href="{% url 'pagina_detalle_cancion' cancion.id %}">
+                    <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="song-heading">
+                        <strong>{{ cancion.titulo }}</strong>
+                        <small>{{ cancion.get_categoria_display }}{% if cancion.autor %} · {{ cancion.autor }}{% endif %}{% if cancion.anio %} · {{ cancion.anio }}{% endif %}</small>
+                    </span>
+                    <span class="song-toggle" aria-hidden="true">↗</span>
+                </a>
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Sin canciones disponibles</h2>
+                <p>Las canciones habilitadas aparecerán aquí cuando se incorporen al cancionero.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/cancionero.js' %}" defer></script>{% endblock %}

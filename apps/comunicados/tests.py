@@ -69,6 +69,7 @@ class ComunicadosTests(TestCase):
         self.client.force_login(self.admin)
         response = self.client.get(reverse("crear_comunicado"))
         self.assertContains(response, "Nuevo comunicado")
+        self.assertContains(response, "Mostrar en el sitio público")
         self.assertContains(response, 'css/comunicados/crud/crear.css')
         self.assertContains(response, 'js/comunicados/crud/crear.js')
 
@@ -97,6 +98,34 @@ class ComunicadosTests(TestCase):
         response = self.client.get(reverse("eliminar_comunicado", args=[comunicado.pk]))
         self.assertContains(response, 'css/comunicados/crud/eliminar.css')
         self.assertContains(response, 'js/comunicados/crud/eliminar.js')
+
+    def test_solo_comunicados_generales_pueden_marcarse_para_el_sitio_publico(self):
+        self.client.force_login(self.admin)
+        datos = {
+            "titulo": "Aviso público",
+            "contenido": "Información institucional.",
+            "destinatario": "todos",
+            "prioridad": "normal",
+            "estado": "publicado",
+            "mostrar_en_sitio_publico": "1",
+        }
+        response = self.client.post(reverse("crear_comunicado"), datos)
+        self.assertRedirects(response, reverse("listar_comunicados"))
+        comunicado = Comunicado.objects.get(titulo="Aviso público")
+        self.assertTrue(comunicado.mostrar_en_sitio_publico)
+
+        response = self.client.get(reverse("editar_comunicado", args=[comunicado.pk]))
+        self.assertContains(response, 'name="mostrar_en_sitio_publico" value="1" checked')
+
+        datos.update({
+            "titulo": "Aviso privado de bloque",
+            "destinatario": "bloque",
+            "bloque": str(self.bloque_a.pk),
+        })
+        response = self.client.post(reverse("crear_comunicado"), datos)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Solo los comunicados dirigidos a todos")
+        self.assertFalse(Comunicado.objects.filter(titulo="Aviso privado de bloque").exists())
 
     def test_comunicado_de_bloque_exige_destinatario_y_puede_editarse_si_se_inhabilita(self):
         self.client.force_login(self.admin)

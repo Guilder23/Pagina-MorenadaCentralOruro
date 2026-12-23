@@ -5,7 +5,7 @@ from . import views
 
 urlpatterns = [
     # Gestión de directorios.
-    path("directorio/", views.listar_directorio, name="listar_directorio"),
+    path("gestion/directorio/", views.listar_directorio, name="listar_directorio"),
     path("directorio/crear/", views.crear_directorio, name="crear_directorio"),
     path("directorio/<int:id>/detalle/", views.detalle_directorio, name="detalle_directorio"),
     path("directorio/<int:id>/editar/", views.editar_directorio, name="editar_directorio"),

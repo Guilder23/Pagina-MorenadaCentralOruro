@@ -1,0 +1,10 @@
+.pagina-bloques .block-register { gap: 0 34px; }
+.pagina-bloques .block-register article { min-height: 150px; padding: 26px 20px 24px 0; border-top-color: rgba(6,43,69,.28); }
+.pagina-bloques .block-register .record-index { color: var(--site-wine); }
+.pagina-bloques .block-register h2 { font-size: clamp(1.8rem, 2.4vw, 2.25rem); }
+.pagina-bloques .block-register p { font-size: .85rem; line-height: 1.75; }
+body[data-page-enhanced="bloques"] .block-register article { animation: archive-enter .4s ease both; }
+@media (max-width: 600px) {
+    .pagina-bloques .block-register { grid-template-columns: 1fr; }
+    .pagina-bloques .block-register article { min-height: auto; }
+}

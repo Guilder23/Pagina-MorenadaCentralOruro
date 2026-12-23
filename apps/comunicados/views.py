@@ -26,6 +26,7 @@ def _leer_datos(request):
         "titulo": (request.POST.get("titulo") or "").strip(),
         "contenido": (request.POST.get("contenido") or "").strip(),
         "destinatario": (request.POST.get("destinatario") or "").strip(),
+        "mostrar_en_sitio_publico": request.POST.get("mostrar_en_sitio_publico") == "1",
         "bloque_id": (request.POST.get("bloque") or "").strip(),
         "prioridad": (request.POST.get("prioridad") or "").strip(),
         "estado": (request.POST.get("estado") or "").strip(),
@@ -42,6 +43,13 @@ def _validar(datos, archivo, comunicado=None):
         errores["contenido"] = "El contenido es obligatorio."
     if datos["destinatario"] not in Comunicado.Destinatario.values:
         errores["destinatario"] = "Selecciona quiénes recibirán el comunicado."
+    if (
+        datos["mostrar_en_sitio_publico"]
+        and datos["destinatario"] != Comunicado.Destinatario.TODOS
+    ):
+        errores["mostrar_en_sitio_publico"] = (
+            "Solo los comunicados dirigidos a todos pueden mostrarse en el sitio público."
+        )
     if datos["prioridad"] not in Comunicado.Prioridad.values:
         errores["prioridad"] = "Selecciona una prioridad válida."
     if datos["estado"] not in Comunicado.Estado.values:
@@ -146,6 +154,7 @@ def crear_comunicado(request):
                 titulo=datos["titulo"],
                 contenido=datos["contenido"],
                 destinatario=datos["destinatario"],
+                mostrar_en_sitio_publico=datos["mostrar_en_sitio_publico"],
                 bloque=bloque,
                 prioridad=datos["prioridad"],
                 estado=datos["estado"],
@@ -177,6 +186,7 @@ def editar_comunicado(request, id: int):
         "titulo": comunicado.titulo,
         "contenido": comunicado.contenido,
         "destinatario": comunicado.destinatario,
+        "mostrar_en_sitio_publico": comunicado.mostrar_en_sitio_publico,
         "bloque_id": str(comunicado.bloque_id or ""),
         "prioridad": comunicado.prioridad,
         "estado": comunicado.estado,
@@ -193,6 +203,7 @@ def editar_comunicado(request, id: int):
             comunicado.titulo = datos["titulo"]
             comunicado.contenido = datos["contenido"]
             comunicado.destinatario = datos["destinatario"]
+            comunicado.mostrar_en_sitio_publico = datos["mostrar_en_sitio_publico"]
             comunicado.bloque = bloque
             comunicado.prioridad = datos["prioridad"]
             comunicado.estado = datos["estado"]

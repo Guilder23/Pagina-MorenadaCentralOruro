@@ -1,0 +1,40 @@
+{% extends "pagina_principal/base.html" %}
+{% load static %}
+
+{% block titulo %}Presidentes · Morenada Central de Oruro{% endblock %}
+{% block estilos_extra %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/pagina_principal/paginas/presidentes.css' %}">{% endblock %}
+
+{% block pagina_contenido %}
+<section class="page-cover page-cover-institution">
+    <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
+    <span class="page-cover-shade" aria-hidden="true"></span>
+    <p class="page-eyebrow">Memoria institucional</p>
+    <h1>Presidentes</h1>
+    <p>Personas y periodos registrados en el archivo de la fraternidad.</p>
+</section>
+
+<section class="page-body">
+    <div class="page-section-mark"><span>07</span><span>Gestiones registradas</span></div>
+    <div class="president-timeline">
+        {% for presidente in presidentes %}
+            <article class="president-entry{% if not presidente.foto %} no-photo{% endif %}">
+                <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                {% if presidente.foto %}
+                    <img src="{{ presidente.foto.url }}" alt="Fotografía de {{ presidente.nombre }}" loading="lazy">
+                {% endif %}
+                <div>
+                    <p class="record-period">{{ presidente.periodo }}</p>
+                    <h2>{{ presidente.nombre }}</h2>
+                    <p>{{ presidente.descripcion|linebreaksbr }}</p>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-editorial">
+                <h2>Sin registros disponibles</h2>
+                <p>Los periodos y nombres se mostrarán cuando estén registrados en el sistema.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts_extra %}{{ block.super }}<script src="{% static 'js/pagina_principal/paginas/presidentes.js' %}" defer></script>{% endblock %}
