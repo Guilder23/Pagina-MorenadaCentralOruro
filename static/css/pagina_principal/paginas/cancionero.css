@@ -1,4 +1,63 @@
-.pagina-cancionero .song-register { max-width: 1040px; }
+.pagina-cancionero .song-register {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 34px;
+    max-width: 1040px;
+    border-top: 1px solid rgba(23,33,43,.25);
+}
+.pagina-cancionero .song-entry {
+    min-width: 0;
+    border-bottom: 1px solid rgba(23,33,43,.2);
+}
+.pagina-cancionero .song-entry:nth-child(odd) { padding-right: 17px; }
+.pagina-cancionero .song-entry:nth-child(even) { padding-left: 17px; }
+.pagina-cancionero .song-search { max-width: 1040px; margin: 0 0 28px; }
+.pagina-cancionero .song-search label { display: block; margin-bottom: 8px; color: var(--site-night); font-size: .7rem; font-weight: 700; }
+.pagina-cancionero .song-search-control { position: relative; }
+.pagina-cancionero .song-search-control i { position: absolute; top: 50%; left: 15px; color: var(--site-wine); transform: translateY(-50%); }
+.pagina-cancionero .song-search-control input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 15px 10px 43px;
+    border: 1px solid rgba(23,33,43,.24);
+    border-radius: 4px;
+    color: var(--site-night);
+    background: var(--site-white);
+    font: inherit;
+}
+.pagina-cancionero .song-search-control input:focus { border-color: var(--site-gold); outline: 2px solid rgba(244,189,67,.25); }
+.pagina-cancionero .song-search-results {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid rgba(23,33,43,.18);
+    border-radius: 4px;
+    background: var(--site-white);
+    box-shadow: 0 14px 34px rgba(4,31,51,.16);
+}
+.pagina-cancionero .song-search-option {
+    display: grid;
+    width: 100%;
+    gap: 3px;
+    padding: 11px 15px;
+    border: 0;
+    border-bottom: 1px solid rgba(23,33,43,.1);
+    color: var(--site-night);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+.pagina-cancionero .song-search-option:last-child { border-bottom: 0; }
+.pagina-cancionero .song-search-option strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.08rem; }
+.pagina-cancionero .song-search-option small { color: #77776f; font-size: .62rem; }
+.pagina-cancionero .song-search-option:hover,
+.pagina-cancionero .song-search-option.is-active,
+.pagina-cancionero .song-search-option:focus-visible { background: rgba(244,189,67,.18); outline: 0; }
+.pagina-cancionero .song-search-empty { margin: 0; padding: 13px 15px; color: #77776f; font-size: .7rem; }
 .pagina-cancionero .song-link { display: grid; grid-template-columns: 50px 1fr 24px; gap: 14px; align-items: center; min-height: 76px; }
 .pagina-cancionero .song-link:hover .song-heading strong { color: var(--site-wine); }
 .pagina-cancionero .song-link:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 4px; }
@@ -6,6 +65,12 @@
 .pagina-cancionero .song-toggle { transition: transform .2s ease; }
 .pagina-cancionero .song-link:hover .song-toggle { transform: translate(2px, -2px); }
 body[data-page-enhanced="cancionero"] .song-entry { animation: archive-enter .35s ease both; }
+
+@media (max-width: 760px) {
+    .pagina-cancionero .song-register { grid-template-columns: 1fr; }
+    .pagina-cancionero .song-entry:nth-child(odd),
+    .pagina-cancionero .song-entry:nth-child(even) { padding-right: 0; padding-left: 0; }
+}
 
 .pagina-letra-cancion {
     --site-night: #062b45;

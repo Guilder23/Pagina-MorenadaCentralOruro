@@ -127,9 +127,8 @@
         </nav>
     </div>
     <div class="footer-bottom">
-        <p class="footer-photo-credit">
-            <i class="fas fa-camera" aria-hidden="true"></i>
-            <span>Fotografías: {% for fotografia in creditos_fotograficos %}<a href="{{ fotografia.fuente }}" target="_blank" rel="noopener noreferrer">{{ fotografia.titulo }} — {{ fotografia.autor }}</a> (<a href="{{ fotografia.licencia_url }}" target="_blank" rel="noopener noreferrer">{{ fotografia.licencia }}</a>){% if not forloop.last %} · {% endif %}{% endfor %}. Imágenes redimensionadas.</span>
+        <p class="footer-copyright">
+            <span>Copyright © {% now "Y" %} Fraternidad Morenada Central Oruro · Oruro - Bolivia</span>
         </p>
     </div>
 </footer>

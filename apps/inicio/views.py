@@ -158,7 +158,6 @@ def _render_pagina_publica(request, plantilla, seccion, contexto=None):
         "seccion_actual": seccion,
         "redes_sociales": REDES_SOCIALES,
         "sitio_oficial": SITIO_OFICIAL,
-        "creditos_fotograficos": FOTOS_GALERIA,
     }
     if seccion in FOTO_POR_SECCION:
         datos["fotografia_seccion"] = FOTOS_GALERIA[FOTO_POR_SECCION[seccion]]

@@ -67,7 +67,21 @@
     <a href="{% url 'pagina_contacto' %}"><span>12</span><strong>Contacto</strong><small>Canales oficiales</small><b aria-hidden="true">↗</b></a>
 </nav>
 
+<section class="home-heritage" aria-labelledby="home-heritage-title">
+    <img class="home-heritage-photo" src="{% static 'media/pagina_principal/tradicion-morenada.png' %}" alt="">
+    <div class="home-heritage-copy">
+        <p class="page-eyebrow">Patrimonio vivo</p>
+        <h2 id="home-heritage-title">La tradición morenada<br>se vive en Oruro</h2>
+        <p>Una fraternidad que conserva su historia, honra a sus danzarines y transmite de generación en generación la identidad cultural del Carnaval de Oruro.</p>
+        <div class="home-heritage-actions">
+            <a class="cover-button" href="{% url 'pagina_galeria' %}">Ver galería <span aria-hidden="true">↗</span></a>
+            <a class="cover-secondary" href="{% url 'pagina_historia' %}">Conocer nuestra historia</a>
+        </div>
+    </div>
+</section>
+
 <section class="home-social" aria-labelledby="home-social-title">
+    <img class="home-social-photo" src="{% static 'media/pagina_principal/canales-oficiales.png' %}" alt="Danzarines de la Morenada Central durante el Carnaval de Oruro">
     <div>
         <p class="page-eyebrow">Canales oficiales</p>
         <h2 id="home-social-title">La fraternidad en redes</h2>

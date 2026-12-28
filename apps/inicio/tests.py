@@ -138,6 +138,14 @@ class PaginaPrincipalTests(TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, titulo)
 
+    def test_footer_muestra_copyright_sin_creditos_fotograficos(self):
+        response = self.client.get(reverse("pagina_principal"))
+
+        self.assertContains(response, "Fraternidad Morenada Central Oruro")
+        self.assertContains(response, "Oruro - Bolivia")
+        self.assertNotContains(response, "Fotografías:")
+        self.assertNotContains(response, "Imágenes redimensionadas")
+
     @patch("apps.inicio.views.obtener_publicaciones_facebook")
     def test_noticias_muestra_publicaciones_facebook_y_conserva_comunicados(
         self, mock_facebook
@@ -263,6 +271,10 @@ class PaginaPrincipalTests(TestCase):
         listado = self.client.get(reverse("pagina_cancionero"))
         self.assertContains(listado, reverse("pagina_detalle_cancion", args=[cancion.pk]))
         self.assertNotContains(listado, "Verso uno")
+        self.assertContains(listado, 'id="song-search-input"')
+        self.assertContains(listado, 'id="song-search-results"')
+        self.assertContains(listado, 'role="combobox"')
+        self.assertContains(listado, "data-search=")
 
         detalle = self.client.get(reverse("pagina_detalle_cancion", args=[cancion.pk]))
 

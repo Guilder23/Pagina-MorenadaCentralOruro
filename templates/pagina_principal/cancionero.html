@@ -15,9 +15,17 @@
 
 <section class="page-body">
     <div class="page-section-mark"><span>11</span><span>Repertorio</span></div>
+    <div class="song-search" role="search">
+        <label for="song-search-input">Buscar canción</label>
+        <div class="song-search-control">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input id="song-search-input" type="search" placeholder="Título, categoría, autor o año" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="song-search-results" aria-expanded="false">
+            <div id="song-search-results" class="song-search-results" role="listbox" aria-label="Resultados de canciones" hidden></div>
+        </div>
+    </div>
     <div class="song-register">
         {% for cancion in canciones %}
-            <article class="song-entry">
+            <article class="song-entry" data-search="{{ cancion.titulo|lower }} {{ cancion.get_categoria_display|lower }} {% if cancion.autor %}{{ cancion.autor|lower }}{% endif %} {% if cancion.anio %}{{ cancion.anio }}{% endif %}">
                 <a class="song-link" href="{% url 'pagina_detalle_cancion' cancion.id %}">
                     <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
                     <span class="song-heading">
