@@ -117,3 +117,7 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "listar_danzarines"
 LOGOUT_REDIRECT_URL = "login"
 ADMIN_WHATSAPP_NUMBER = os.environ.get("ADMIN_WHATSAPP_NUMBER", "")
+FACEBOOK_PAGE_ID = os.environ.get("PAGE_ID", "").strip()
+FACEBOOK_PAGE_ACCESS_TOKEN = os.environ.get("PAGE_ACCESS_TOKEN", "").strip()
+FACEBOOK_GRAPH_VERSION = os.environ.get("FACEBOOK_GRAPH_VERSION", "v25.0").strip()
+FACEBOOK_POST_LIMIT = os.environ.get("FACEBOOK_POST_LIMIT", "10")

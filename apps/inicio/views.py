@@ -22,6 +22,8 @@ from apps.conjuntos.models import Conjunto
 from apps.descargas.models import Descarga
 from apps.directorio.models import GestionDirectorio, SeccionDirectorio
 from apps.historia.models import Historia
+from apps.inicio.facebook import obtener_publicaciones_facebook
+from apps.inicio.models import Presentacion
 from apps.personajes.models import Personaje
 from apps.presidentes.models import Presidente
 from apps.usuarios.decorators import role_required
@@ -251,11 +253,14 @@ def pagina_galeria(request):
 
 
 def pagina_noticias(request):
+    publicaciones_facebook, error_facebook = obtener_publicaciones_facebook()
     return _render_pagina_publica(
         request,
         "pagina_principal/noticias.html",
         "noticias",
         {
+            "publicaciones_facebook": publicaciones_facebook,
+            "error_facebook": error_facebook,
             "comunicados": _registros_texto_limpio(
                 _comunicados_generales()[:3], "titulo", "contenido"
             )

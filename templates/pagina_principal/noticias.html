@@ -10,14 +10,60 @@
     <span class="page-cover-shade" aria-hidden="true"></span>
     <p class="page-eyebrow">Información institucional</p>
     <h1>Noticias</h1>
-    <p>Comunicaciones generales que constan como publicadas en el sistema institucional.</p>
+    <p>Publicaciones recientes de Facebook y comunicaciones institucionales.</p>
 </section>
 
 <section class="page-body news-page">
     <div class="page-section-mark"><span>05</span><span>Actualidad</span></div>
-    <p class="publication-scope">Se muestran avisos publicados para todos y marcados expresamente para difusión pública. Los comunicados por bloque permanecen en el área fraterna.</p>
-    <div class="notice-list">
-        {% for comunicado in comunicados %}
+    <div class="facebook-page-identity">
+        <img class="facebook-page-avatar" src="{% static 'media/logo.png' %}" alt="">
+        <div class="facebook-page-copy">
+            <h2>Morenada Central de Oruro</h2>
+            <p><span class="facebook-brand-icon" aria-hidden="true">f</span> Página oficial de Facebook</p>
+        </div>
+        {% for red in redes_sociales %}
+            {% if red.nombre == "Facebook" %}
+                <a class="facebook-page-link" href="{{ red.url }}" target="_blank" rel="noopener noreferrer">Visitar página <span aria-hidden="true">↗</span></a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <p class="publication-scope">Publicaciones recientes de la página, junto con comunicados institucionales de difusión pública.</p>
+
+    <div class="facebook-feed">
+        {% if error_facebook %}
+            <p class="facebook-feed-status" role="status">No se pudieron cargar las publicaciones de Facebook en este momento.</p>
+        {% endif %}
+        {% if publicaciones_facebook %}
+            <h2 class="news-group-title">Publicaciones</h2>
+        {% endif %}
+        {% for publicacion in publicaciones_facebook %}
+            <article class="facebook-post">
+                <header class="facebook-post-header">
+                    <img class="facebook-post-avatar" src="{% static 'media/logo.png' %}" alt="">
+                    <div class="facebook-post-author">
+                        <h3>Morenada Central de Oruro</h3>
+                        <p class="facebook-post-date">
+                            {% if publicacion.created_time %}{{ publicacion.created_time|date:"d/m/Y · H:i" }} · {% endif %}Público
+                        </p>
+                    </div>
+                </header>
+                {% if publicacion.message %}<div class="facebook-post-copy">{{ publicacion.message|linebreaksbr }}</div>{% endif %}
+                {% if publicacion.full_picture %}
+                    <img class="facebook-post-image" src="{{ publicacion.full_picture }}" alt="Imagen de una publicación de Facebook" loading="lazy">
+                {% endif %}
+                {% if publicacion.permalink_url %}
+                    <footer class="facebook-post-footer">
+                        <a class="text-link" href="{{ publicacion.permalink_url }}" target="_blank" rel="noopener noreferrer">Ver publicación original en Facebook <span aria-hidden="true">↗</span></a>
+                    </footer>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+
+    {% if comunicados %}
+        <h2 class="news-group-title notices-group-title">Comunicados institucionales</h2>
+        <div class="notice-list">
+            {% for comunicado in comunicados %}
             <article class="notice-entry">
                 <p class="notice-date">{{ comunicado.fecha_publicacion|date:"d/m/Y" }}</p>
                 <h2>{{ comunicado.titulo }}</h2>
@@ -26,13 +72,15 @@
                     <a class="text-link" href="{{ comunicado.adjunto.url }}" download>Descargar adjunto <span aria-hidden="true">↗</span></a>
                 {% endif %}
             </article>
-        {% empty %}
-            <div class="empty-editorial">
-                <h2>No hay noticias publicadas</h2>
-                <p>Cuando se publiquen comunicaciones generales, aparecerán aquí.</p>
-            </div>
-        {% endfor %}
-    </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% if not publicaciones_facebook and not comunicados and not error_facebook %}
+        <div class="empty-editorial">
+            <h2>No hay publicaciones recientes</h2>
+            <p>Cuando la página comparta publicaciones o comunicados públicos, aparecerán aquí.</p>
+        </div>
+    {% endif %}
     <a class="text-link" href="{% url 'pagina_comunicados' %}">Ver comunicados <span aria-hidden="true">↗</span></a>
 </section>
 {% endblock %}

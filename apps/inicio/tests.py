@@ -1,5 +1,11 @@
+import json
+from io import BytesIO
+from types import SimpleNamespace
+from unittest.mock import patch
+from urllib.error import URLError
+
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import resolve, reverse
 
 from apps.bloques.models import Bloque
@@ -13,8 +19,59 @@ from apps.directorio.models import (
     SeccionDirectorio,
 )
 from apps.historia.models import Historia
+from apps.inicio.facebook import obtener_publicaciones_facebook
 from apps.personajes.models import Personaje
 from apps.presidentes.models import Presidente
+
+
+class FacebookFeedTests(TestCase):
+    @override_settings(
+        FACEBOOK_PAGE_ID="123456",
+        FACEBOOK_PAGE_ACCESS_TOKEN="private-token",
+        FACEBOOK_GRAPH_VERSION="v25.0",
+        FACEBOOK_POST_LIMIT="5",
+    )
+    @patch("apps.inicio.facebook.urlopen")
+    def test_obtiene_publicaciones_sin_incluir_el_token_en_la_url(self, mock_urlopen):
+        mock_urlopen.return_value = BytesIO(
+            json.dumps(
+                {
+                    "data": [
+                        {
+                            "message": "Carnaval de Oruro",
+                            "created_time": "2026-02-10T12:30:00+0000",
+                            "permalink_url": "https://www.facebook.com/page/posts/1",
+                            "full_picture": "https://scontent.xx.fbcdn.net/photo.jpg",
+                        }
+                    ]
+                }
+            ).encode()
+        )
+
+        posts, error = obtener_publicaciones_facebook()
+
+        self.assertFalse(error)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0].message, "Carnaval de Oruro")
+        self.assertEqual(posts[0].permalink_url, "https://www.facebook.com/page/posts/1")
+        self.assertEqual(posts[0].full_picture, "https://scontent.xx.fbcdn.net/photo.jpg")
+        request = mock_urlopen.call_args.args[0]
+        self.assertNotIn("private-token", request.full_url)
+        self.assertEqual(request.get_header("Authorization"), "Bearer private-token")
+        self.assertEqual(mock_urlopen.call_args.kwargs["timeout"], 5)
+
+    @override_settings(
+        FACEBOOK_PAGE_ID="123456",
+        FACEBOOK_PAGE_ACCESS_TOKEN="private-token",
+        FACEBOOK_GRAPH_VERSION="v25.0",
+        FACEBOOK_POST_LIMIT="5",
+    )
+    @patch("apps.inicio.facebook.urlopen", side_effect=URLError("unavailable"))
+    def test_error_de_graph_api_se_reporta_sin_interrumpir_la_pagina(self, _mock_urlopen):
+        posts, error = obtener_publicaciones_facebook()
+
+        self.assertEqual(posts, [])
+        self.assertTrue(error)
 
 
 class PaginaPrincipalTests(TestCase):
@@ -55,7 +112,11 @@ class PaginaPrincipalTests(TestCase):
         self.assertNotContains(response, "nbsp;")
         self.assertNotContains(response, "Conjunto Central")
 
-    def test_paginas_institucionales_tienen_rutas_independientes(self):
+    @patch(
+        "apps.inicio.views.obtener_publicaciones_facebook",
+        return_value=([], False),
+    )
+    def test_paginas_institucionales_tienen_rutas_independientes(self, _mock_facebook):
         paginas = {
             "pagina_historia": "Historia",
             "pagina_galeria": "Galería",
@@ -76,6 +137,38 @@ class PaginaPrincipalTests(TestCase):
                 response = self.client.get(reverse(nombre_url))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, titulo)
+
+    @patch("apps.inicio.views.obtener_publicaciones_facebook")
+    def test_noticias_muestra_publicaciones_facebook_y_conserva_comunicados(
+        self, mock_facebook
+    ):
+        mock_facebook.return_value = (
+            [
+                SimpleNamespace(
+                    message="Anuncio desde Facebook",
+                    created_time=None,
+                    permalink_url="https://www.facebook.com/page/posts/2",
+                    full_picture="",
+                )
+            ],
+            False,
+        )
+        Comunicado.objects.create(
+            titulo="Aviso institucional",
+            contenido="Información para todos.",
+            estado=Comunicado.Estado.PUBLICADO,
+            destinatario=Comunicado.Destinatario.TODOS,
+            mostrar_en_sitio_publico=True,
+        )
+
+        response = self.client.get(reverse("pagina_noticias"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'class="facebook-page-identity"')
+        self.assertContains(response, 'class="facebook-post"')
+        self.assertContains(response, "Anuncio desde Facebook")
+        self.assertContains(response, "Ver publicación original en Facebook")
+        self.assertContains(response, "Aviso institucional")
 
     def test_paginas_identidad_y_fraternidad_fueron_retiradas(self):
         for ruta in ("/identidad/", "/fraternidad/"):
