@@ -14,7 +14,6 @@
 </section>
 
 <section class="page-body">
-    <div class="page-section-mark"><span>13</span><span>Comunicaciones oficiales</span></div>
     <p class="publication-scope">Se muestran comunicados publicados para todos y marcados expresamente para difusión pública. Los avisos por bloque y los borradores permanecen en el área fraterna.</p>
     <div class="notice-list">
         {% for comunicado in comunicados %}
@@ -23,7 +22,7 @@
                 <h2>{{ comunicado.titulo }}</h2>
                 <p>{{ comunicado.contenido|linebreaksbr }}</p>
                 {% if comunicado.adjunto %}
-                    <a class="text-link" href="{{ comunicado.adjunto.url }}" download>Descargar adjunto <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="{{ comunicado.adjunto.url }}" download>Descargar adjunto <i class="fas fa-download" aria-hidden="true"></i></a>
                 {% endif %}
             </article>
         {% empty %}

@@ -108,6 +108,20 @@ class PaginaPrincipalTests(TestCase):
         self.assertContains(response, 'data-index-previous')
         self.assertContains(response, 'data-index-next')
 
+    def test_contacto_muestra_iconos_de_marca_en_sus_redes(self):
+        response = self.client.get(reverse("pagina_contacto"))
+
+        self.assertEqual(response.content.count(b'class="contact-social-link"'), 4)
+        self.assertContains(response, 'class="fab fa-facebook-f"')
+        self.assertContains(response, 'class="fab fa-instagram"')
+        self.assertContains(response, 'class="fab fa-tiktok"')
+        self.assertContains(response, 'class="fab fa-youtube"')
+
+    def test_cancionero_no_muestra_el_rotulo_repertorio(self):
+        response = self.client.get(reverse("pagina_cancionero"))
+
+        self.assertNotContains(response, "Repertorio")
+
     @patch(
         "apps.inicio.views.obtener_publicaciones_facebook",
         return_value=([], False),
@@ -217,6 +231,12 @@ class PaginaPrincipalTests(TestCase):
                 response = self.client.get(reverse(nombre_url))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, titulo)
+                self.assertNotContains(response, 'class="page-section-mark"')
+
+    def test_descargas_no_muestra_rotulo_biblioteca_digital(self):
+        response = self.client.get(reverse("pagina_descargas"))
+
+        self.assertNotContains(response, "Biblioteca digital")
 
     @patch(
         "apps.inicio.views.obtener_publicaciones_facebook",

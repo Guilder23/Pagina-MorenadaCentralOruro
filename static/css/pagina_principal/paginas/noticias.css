@@ -4,8 +4,9 @@
 .pagina-noticias .facebook-page-copy { min-width: 0; flex: 1; }
 .pagina-noticias .facebook-page-copy h2 { margin: 0 0 5px; color: #1c1e21; font-family: Arial, sans-serif; font-size: 1.15rem; font-weight: 700; }
 .pagina-noticias .facebook-page-copy p { margin: 0; color: #65676b; font-family: Arial, sans-serif; font-size: .82rem; }
-.pagina-noticias .facebook-brand-icon { display: inline-grid; width: 16px; height: 16px; place-items: center; margin-right: 5px; border-radius: 50%; background: #0866ff; color: white; font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; }
+.pagina-noticias .facebook-brand-icon { display: inline-grid; width: 16px; height: 16px; place-items: center; margin-right: 5px; border-radius: 50%; background: #0866ff; color: white; font-size: 10px; }
 .pagina-noticias .facebook-page-link { flex: 0 0 auto; padding: 9px 13px; border-radius: 7px; background: #e7f3ff; color: #0866ff; font-family: Arial, sans-serif; font-size: .84rem; font-weight: 700; text-decoration: none; }
+.pagina-noticias .facebook-page-link i { margin-left: 6px; }
 .pagina-noticias .facebook-page-link:hover { background: #dbeeff; }
 .pagina-noticias .publication-scope { max-width: 820px; margin: 0 auto 16px; font-size: .8rem; }
 .pagina-noticias .facebook-feed { display: grid; max-width: 820px; gap: 16px; margin: 0 auto; }

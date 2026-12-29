@@ -1,4 +1,4 @@
-.pagina-comunicados .publication-scope { max-width: 780px; margin: -18px 0 34px; padding-left: 18px; border-left: 3px solid var(--site-gold); font-size: .82rem; line-height: 1.8; }
+.pagina-comunicados .publication-scope { max-width: 780px; margin: 0 0 34px; padding-left: 18px; border-left: 3px solid var(--site-gold); font-size: .82rem; line-height: 1.8; }
 .pagina-comunicados .notice-list { max-width: 1000px; }
 .pagina-comunicados .notice-entry { max-width: none; padding: 30px 0; }
 .pagina-comunicados .notice-entry h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }

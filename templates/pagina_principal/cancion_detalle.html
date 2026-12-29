@@ -13,7 +13,7 @@
 </head>
 <body class="pagina-letra-cancion">
     <main class="song-reading">
-        <a class="song-back" href="{% url 'pagina_cancionero' %}">← Volver al cancionero</a>
+        <a class="song-back" href="{% url 'pagina_cancionero' %}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al cancionero</a>
         <article>
             <h1>{{ cancion.titulo }}</h1>
             <div class="song-lyrics">{{ letra_html }}</div>

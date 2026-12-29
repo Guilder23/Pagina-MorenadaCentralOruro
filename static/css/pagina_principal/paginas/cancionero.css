@@ -63,7 +63,6 @@
 .pagina-cancionero .song-link:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 4px; }
 .pagina-cancionero .song-toggle { color: var(--site-wine); }
 .pagina-cancionero .song-toggle { transition: transform .2s ease; }
-.pagina-cancionero .song-link:hover .song-toggle { transform: translate(2px, -2px); }
 body[data-page-enhanced="cancionero"] .song-entry { animation: archive-enter .35s ease both; }
 
 @media (max-width: 760px) {

@@ -14,7 +14,6 @@
 </section>
 
 <section class="page-body">
-    <div class="page-section-mark"><span>12</span><span>Biblioteca digital</span></div>
     <div class="download-register">
         {% for descarga in descargas %}
             <article class="download-entry">
@@ -24,7 +23,7 @@
                     <p>{{ descarga.descripcion|linebreaksbr }}</p>
                 </div>
                 {% if descarga.archivo %}
-                    <a class="text-link" href="{{ descarga.archivo.url }}" download>Descargar <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="{{ descarga.archivo.url }}" download>Descargar <i class="fas fa-download" aria-hidden="true"></i></a>
                 {% else %}
                     <span class="download-pending">Archivo no disponible</span>
                 {% endif %}
