@@ -1,17 +1,40 @@
-.pagina-directorio .directory-register { max-width: 1120px; }
-.pagina-directorio .directory-term { padding: 38px 0; }
-.pagina-directorio .directory-term > header h2 { color: var(--site-night); font-size: clamp(2.2rem, 4vw, 3.1rem); }
-.pagina-directorio .directory-section { grid-template-columns: minmax(190px, .72fr) minmax(0, 1fr); gap: 42px; padding: 26px 0; }
-.pagina-directorio .directory-section h3 { color: var(--site-wine); }
-.pagina-directorio .directory-section li { min-height: 68px; }
-.pagina-directorio .directory-section li img { flex: 0 0 auto; border-radius: 50%; }
-.pagina-directorio .directory-section li strong { font-size: .72rem; }
-.pagina-directorio .directory-section li small { font-size: .68rem; }
+.pagina-directorio .page-body.directory-page { padding-right: clamp(24px, 5vw, 80px); padding-left: clamp(24px, 5vw, 80px); background: var(--site-paper); }
+.pagina-directorio .directory-register { max-width: 1280px; margin: 0 auto; border-top: 0; }
+.pagina-directorio .directory-term { padding: 0; border: 0; }
+.pagina-directorio .directory-term + .directory-term { margin-top: 44px; padding-top: 34px; border-top: 1px solid rgba(23,73,99,.16); }
+.pagina-directorio .directory-term-header { display: grid; grid-template-columns: 1fr; align-items: center; gap: 22px; margin-bottom: 26px; padding: 28px 32px; border: 1px solid #e2e7eb; border-radius: 15px; background: #fff; box-shadow: 0 12px 28px rgba(6,43,69,.08); }
+.pagina-directorio .directory-term-header.no-photo { grid-template-columns: 1fr; }
+.pagina-directorio .directory-term-period { display: inline-block; margin: 0 0 12px; padding: 7px 12px; border: 1px solid rgba(23,73,99,.14); border-radius: 20px; color: var(--site-wine); background: rgba(23,73,99,.08); font-size: .68rem; font-weight: 700; letter-spacing: .08em; }
+.pagina-directorio .directory-term-header h2 { margin: 0 0 7px; color: var(--site-night); font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: .01em; line-height: 1.12; text-transform: uppercase; }
+.pagina-directorio .directory-term-front { margin: 0; color: #626f7c; font-size: .84rem; line-height: 1.6; }
+.pagina-directorio .directory-term-photo { grid-column: 1 / -1; grid-row: auto; width: 100%; height: clamp(260px, 38vw, 480px); max-height: none; border-radius: 10px; object-fit: cover; object-position: center 35%; }
+.pagina-directorio .directory-sections { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.pagina-directorio .directory-section { display: flex; min-width: 0; flex-direction: column; gap: 0; padding: 21px; border: 1px solid #e2e7eb; border-radius: 13px; background: #fff; box-shadow: 0 8px 22px rgba(6,43,69,.06); }
+.pagina-directorio .directory-section-header { display: grid; grid-template-columns: minmax(0, 1fr) 100px; align-items: center; gap: 16px; }
+.pagina-directorio .directory-section-header.no-photo { grid-template-columns: 1fr; }
+.pagina-directorio .directory-section h3 { margin: 0 0 7px; color: var(--site-wine); font-family: 'Inter', system-ui, sans-serif; font-size: 1.18rem; font-weight: 750; line-height: 1.2; text-transform: uppercase; overflow-wrap: anywhere; }
+.pagina-directorio .directory-section-description { margin: 0; color: #626f7c; font-size: .76rem; line-height: 1.6; }
+.pagina-directorio .directory-section-photo { width: 100%; height: 76px; max-height: none; border-radius: 8px; object-fit: cover; }
+.pagina-directorio .directory-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin: 17px 0 0; padding: 0; list-style: none; }
+.pagina-directorio .directory-person { display: grid; min-width: 0; min-height: 82px; grid-template-columns: 50px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px; border: 1px solid #edf0f2; border-radius: 10px; background: #f8fafb; }
+.pagina-directorio .directory-person-photo,
+.pagina-directorio .directory-person-placeholder { display: grid; width: 50px; height: 62px; place-items: center; border-radius: 8px; object-fit: cover; }
+.pagina-directorio .directory-person-placeholder { color: rgba(6,43,69,.55); background: linear-gradient(145deg, #edf1f4, #dce5eb); font-size: 1.35rem; }
+.pagina-directorio .directory-person-info { display: grid; min-width: 0; gap: 5px; }
+.pagina-directorio .directory-person-info strong { color: var(--site-wine); font-size: .64rem; font-weight: 700; letter-spacing: .04em; line-height: 1.35; text-transform: uppercase; overflow-wrap: anywhere; }
+.pagina-directorio .directory-person-info small { color: var(--site-night); font-size: .77rem; line-height: 1.4; overflow-wrap: anywhere; }
+.pagina-directorio .directory-section .directory-empty { display: flex; min-height: 0; grid-column: 1 / -1; align-items: center; gap: 9px; padding: 13px 14px; border: 1px dashed #dfe5e9; border-radius: 9px; color: #687783; background: #f8fafb; font-size: .72rem; }
+.pagina-directorio .directory-empty i { color: var(--site-wine); }
+.pagina-directorio .empty-note { grid-column: 1 / -1; margin: 0; padding: 18px; border: 1px dashed #dfe5e9; border-radius: 10px; color: #687783; background: #fff; font-size: .76rem; }
 body[data-page-enhanced="directorio"] .directory-term { animation: archive-enter .4s ease both; }
 @media (max-width: 760px) {
-    .pagina-directorio .directory-section { grid-template-columns: 1fr; gap: 14px; }
-    .pagina-directorio .directory-section ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pagina-directorio .page-body.directory-page { padding: 55px 25px 75px; }
+    .pagina-directorio .directory-term-header { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
 }
-@media (max-width: 440px) {
-    .pagina-directorio .directory-section ul { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+    .pagina-directorio .directory-term-header,
+    .pagina-directorio .directory-term-header.no-photo { grid-template-columns: 1fr; gap: 17px; padding: 19px; }
+    .pagina-directorio .directory-term-photo { height: clamp(200px, 58vw, 320px); }
+    .pagina-directorio .directory-section { padding: 17px; }
+    .pagina-directorio .directory-people { grid-template-columns: 1fr; }
 }

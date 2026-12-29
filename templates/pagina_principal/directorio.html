@@ -13,37 +13,49 @@
     <p>Gestiones, secciones y cargos registrados en el directorio institucional.</p>
 </section>
 
-<section class="page-body">
+<section class="page-body directory-page">
     <div class="directory-register">
         {% for gestion in directorios %}
             <section class="directory-term">
-                <header>
-                    <p class="record-period">{% if gestion.inicio_gestion %}{{ gestion.inicio_gestion }}{% endif %}{% if gestion.fin_gestion %} – {{ gestion.fin_gestion }}{% endif %}</p>
-                    <h2>{{ gestion.nombre }}</h2>
-                    {% if gestion.frente_ganador %}<p>{{ gestion.frente_ganador }}</p>{% endif %}
+                <header class="directory-term-header{% if not gestion.foto %} no-photo{% endif %}">
+                    <div class="directory-term-copy">
+                        {% if gestion.inicio_gestion or gestion.fin_gestion %}
+                            <p class="directory-term-period">{% if gestion.inicio_gestion and gestion.fin_gestion %}{{ gestion.inicio_gestion }} – {{ gestion.fin_gestion }}{% elif gestion.inicio_gestion %}{{ gestion.inicio_gestion }}{% else %}{{ gestion.fin_gestion }}{% endif %}</p>
+                        {% endif %}
+                        <h2>{{ gestion.nombre }}</h2>
+                        {% if gestion.frente_ganador %}<p class="directory-term-front">{{ gestion.frente_ganador }}</p>{% endif %}
+                    </div>
                     {% if gestion.foto %}<img class="directory-term-photo" src="{{ gestion.foto.url }}" alt="Imagen de {{ gestion.nombre }}" loading="lazy">{% endif %}
                 </header>
-                {% for seccion in gestion.secciones %}
-                    <section class="directory-section">
-                        <div>
-                            <h3>{{ seccion.nombre }}</h3>
-                            {% if seccion.descripcion %}<p>{{ seccion.descripcion|linebreaksbr }}</p>{% endif %}
-                            {% if seccion.foto %}<img class="directory-section-photo" src="{{ seccion.foto.url }}" alt="Imagen de {{ seccion.nombre }}" loading="lazy">{% endif %}
-                        </div>
-                        <ul>
-                            {% for persona in seccion.personas %}
-                                <li>
-                                    {% if persona.foto %}<img src="{{ persona.foto.url }}" alt="" loading="lazy">{% endif %}
-                                    <span><strong>{{ persona.cargo }}</strong><small>{{ persona.nombre }}</small></span>
-                                </li>
-                            {% empty %}
-                                <li class="directory-empty">Sin cargos registrados en esta sección.</li>
-                            {% endfor %}
-                        </ul>
-                    </section>
-                {% empty %}
-                    <p class="empty-note">Esta gestión aún no tiene secciones registradas.</p>
-                {% endfor %}
+                <div class="directory-sections">
+                    {% for seccion in gestion.secciones %}
+                        <section class="directory-section">
+                            <header class="directory-section-header{% if not seccion.foto %} no-photo{% endif %}">
+                                <div class="directory-section-copy">
+                                    <h3>{{ seccion.nombre }}</h3>
+                                    {% if seccion.descripcion %}<p class="directory-section-description">{{ seccion.descripcion|linebreaksbr }}</p>{% endif %}
+                                </div>
+                                {% if seccion.foto %}<img class="directory-section-photo" src="{{ seccion.foto.url }}" alt="Imagen de {{ seccion.nombre }}" loading="lazy">{% endif %}
+                            </header>
+                            <ul class="directory-people">
+                                {% for persona in seccion.personas %}
+                                    <li class="directory-person">
+                                        {% if persona.foto %}
+                                            <img class="directory-person-photo" src="{{ persona.foto.url }}" alt="" loading="lazy">
+                                        {% else %}
+                                            <span class="directory-person-placeholder" aria-hidden="true"><i class="fas fa-user-tie"></i></span>
+                                        {% endif %}
+                                        <span class="directory-person-info"><strong>{{ persona.cargo }}</strong><small>{{ persona.nombre }}</small></span>
+                                    </li>
+                                {% empty %}
+                                    <li class="directory-empty"><i class="fas fa-info-circle" aria-hidden="true"></i><span>Sin cargos registrados en esta sección.</span></li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% empty %}
+                        <p class="empty-note">Esta gestión aún no tiene secciones registradas.</p>
+                    {% endfor %}
+                </div>
             </section>
         {% empty %}
             <div class="empty-editorial">

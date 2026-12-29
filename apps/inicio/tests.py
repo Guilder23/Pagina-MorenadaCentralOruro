@@ -344,7 +344,12 @@ class PaginaPrincipalTests(TestCase):
             descripcion="Documento institucional.",
             tipo="pdf",
         )
-        gestion = GestionDirectorio.objects.create(nombre="Directorio de prueba")
+        gestion = GestionDirectorio.objects.create(
+            nombre="Directorio de prueba",
+            inicio_gestion="2026",
+            fin_gestion="2028",
+            frente_ganador="Central Por Siempre",
+        )
         seccion = SeccionDirectorio.objects.create(
             gestion=gestion,
             nombre="Mesa directiva",
@@ -354,6 +359,7 @@ class PaginaPrincipalTests(TestCase):
             cargo="Cargo de prueba",
             nombre="Persona de prueba",
         )
+        SeccionDirectorio.objects.create(gestion=gestion, nombre="Cofradía")
 
         paginas = {
             "pagina_presidentes": ("Presidencia de prueba", None),
@@ -374,6 +380,13 @@ class PaginaPrincipalTests(TestCase):
                     self.assertContains(response, 'class="president-card"')
                     self.assertContains(response, 'class="president-period">Periodo de prueba</span>')
                     self.assertContains(response, 'class="president-card-placeholder"')
+                if nombre_url == "pagina_directorio":
+                    self.assertContains(response, 'class="directory-term-header')
+                    self.assertContains(response, "2026 – 2028")
+                    self.assertContains(response, "Central Por Siempre")
+                    self.assertContains(response, 'class="directory-person"')
+                    self.assertContains(response, 'class="directory-person-placeholder"')
+                    self.assertContains(response, 'class="directory-empty"')
                 if contenido_oculto:
                     self.assertNotContains(response, contenido_oculto)
 
