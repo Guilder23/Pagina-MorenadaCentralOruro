@@ -13,18 +13,22 @@
     <p>Personas y periodos registrados en el archivo de la fraternidad.</p>
 </section>
 
-<section class="page-body">
-    <div class="president-timeline">
+<section class="page-body president-page">
+    <div class="president-grid">
         {% for presidente in presidentes %}
-            <article class="president-entry{% if not presidente.foto %} no-photo{% endif %}">
-                <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                {% if presidente.foto %}
-                    <img src="{{ presidente.foto.url }}" alt="Fotografía de {{ presidente.nombre }}" loading="lazy">
-                {% endif %}
-                <div>
-                    <p class="record-period">{{ presidente.periodo }}</p>
+            <article class="president-card">
+                <div class="president-card-visual">
+                    {% if presidente.foto %}
+                        <img class="president-card-photo" src="{{ presidente.foto.url }}" alt="Fotografía de {{ presidente.nombre }}" loading="lazy">
+                    {% else %}
+                        <div class="president-card-placeholder" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
+                    {% endif %}
+                    <span class="president-period">{{ presidente.periodo }}</span>
+                </div>
+                <div class="president-card-body">
+                    <p class="president-role">Presidente</p>
                     <h2>{{ presidente.nombre }}</h2>
-                    <p>{{ presidente.descripcion|linebreaksbr }}</p>
+                    {% if presidente.descripcion %}<p class="president-description">{{ presidente.descripcion|linebreaksbr }}</p>{% endif %}
                 </div>
             </article>
         {% empty %}

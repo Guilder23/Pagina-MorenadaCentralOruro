@@ -1,5 +1,7 @@
 document.body.dataset.pageEnhanced = "inicio";
 
+const COVER_CAROUSEL_INTERVAL_MS = 4000;
+const NEWS_CAROUSEL_INTERVAL_MS = 4000;
 const coverCarousel = document.querySelector("[data-cover-carousel]");
 
 if (coverCarousel) {
@@ -46,7 +48,7 @@ if (coverCarousel) {
             }
 
             if (!pausedByUser && !pointerOverCarousel && !document.hidden) {
-                timerId = window.setInterval(() => renderSlide(activeIndex + 1), 6000);
+                timerId = window.setInterval(() => renderSlide(activeIndex + 1), COVER_CAROUSEL_INTERVAL_MS);
             }
         };
 
@@ -88,9 +90,13 @@ if (newsCarousel) {
     const previousButton = newsCarousel.querySelector("[data-news-previous]");
     const nextButton = newsCarousel.querySelector("[data-news-next]");
     const position = newsCarousel.querySelector("[data-news-position]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (slides.length > 1 && controls && previousButton && nextButton && position) {
         let activeIndex = slides.findIndex((slide) => !slide.hidden);
+        let pointerOverCarousel = false;
+        let focusWithinCarousel = false;
+        let timerId = null;
 
         const renderSlide = (index) => {
             activeIndex = (index + slides.length) % slides.length;
@@ -100,10 +106,47 @@ if (newsCarousel) {
             position.textContent = `${activeIndex + 1} de ${slides.length}`;
         };
 
-        previousButton.addEventListener("click", () => renderSlide(activeIndex - 1));
-        nextButton.addEventListener("click", () => renderSlide(activeIndex + 1));
+        const syncPlayback = () => {
+            window.clearInterval(timerId);
+            if (!reducedMotion.matches && !pointerOverCarousel && !focusWithinCarousel && !document.hidden) {
+                timerId = window.setInterval(
+                    () => renderSlide(activeIndex + 1),
+                    NEWS_CAROUSEL_INTERVAL_MS,
+                );
+            }
+        };
+
+        previousButton.addEventListener("click", () => {
+            renderSlide(activeIndex - 1);
+            syncPlayback();
+        });
+        nextButton.addEventListener("click", () => {
+            renderSlide(activeIndex + 1);
+            syncPlayback();
+        });
+        newsCarousel.addEventListener("pointerenter", () => {
+            pointerOverCarousel = true;
+            syncPlayback();
+        });
+        newsCarousel.addEventListener("pointerleave", () => {
+            pointerOverCarousel = false;
+            syncPlayback();
+        });
+        newsCarousel.addEventListener("focusin", () => {
+            focusWithinCarousel = true;
+            syncPlayback();
+        });
+        newsCarousel.addEventListener("focusout", (event) => {
+            if (!newsCarousel.contains(event.relatedTarget)) {
+                focusWithinCarousel = false;
+                syncPlayback();
+            }
+        });
+        document.addEventListener("visibilitychange", syncPlayback);
+        reducedMotion.addEventListener("change", syncPlayback);
         controls.hidden = false;
         renderSlide(Math.max(activeIndex, 0));
+        syncPlayback();
     }
 }
 

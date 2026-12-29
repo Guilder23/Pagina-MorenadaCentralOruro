@@ -369,6 +369,11 @@ class PaginaPrincipalTests(TestCase):
                 response = self.client.get(reverse(nombre_url))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, contenido_visible)
+                if nombre_url == "pagina_presidentes":
+                    self.assertContains(response, 'class="president-grid"')
+                    self.assertContains(response, 'class="president-card"')
+                    self.assertContains(response, 'class="president-period">Periodo de prueba</span>')
+                    self.assertContains(response, 'class="president-card-placeholder"')
                 if contenido_oculto:
                     self.assertNotContains(response, contenido_oculto)
 

@@ -1,12 +1,21 @@
-.pagina-presidentes .president-timeline { max-width: 1050px; }
-.pagina-presidentes .president-entry { grid-template-columns: 50px minmax(150px, 250px) minmax(0, 1fr); gap: 28px; padding: 34px 0; }
-.pagina-presidentes .president-entry img { max-height: 270px; aspect-ratio: 4 / 5; object-fit: cover; }
-.pagina-presidentes .president-entry h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
-.pagina-presidentes .record-period { color: var(--site-wine) !important; }
-body[data-page-enhanced="presidentes"] .president-entry { animation: archive-enter .4s ease both; }
+.pagina-presidentes .page-body { padding-right: clamp(24px, 5vw, 80px); padding-left: clamp(24px, 5vw, 80px); color: var(--site-night); background: var(--site-paper); }
+.pagina-presidentes .president-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; max-width: 1320px; margin: 0 auto; }
+.pagina-presidentes .president-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #e2e7eb; border-radius: 14px; background: #fff; box-shadow: 0 12px 28px rgba(6,43,69,.1); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.pagina-presidentes .president-card:hover { transform: translateY(-4px); border-color: rgba(244,189,67,.8); box-shadow: 0 18px 34px rgba(6,43,69,.15); }
+.pagina-presidentes .president-card-visual { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #dce5eb; }
+.pagina-presidentes .president-card-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform .35s ease; }
+.pagina-presidentes .president-card:hover .president-card-photo { transform: scale(1.04); }
+.pagina-presidentes .president-card-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: rgba(6,43,69,.55); background: linear-gradient(145deg, #edf1f4, #dce5eb); font-size: 3.2rem; }
+.pagina-presidentes .president-period { position: absolute; top: 12px; right: 12px; max-width: calc(100% - 24px); padding: 8px 10px; overflow-wrap: anywhere; border: 1px solid rgba(255,255,255,.3); border-radius: 9px; color: #fff; background: rgba(6,43,69,.76); box-shadow: 0 6px 16px rgba(6,43,69,.18); font-size: .65rem; font-weight: 700; line-height: 1.25; text-align: center; }
+.pagina-presidentes .president-card-body { display: flex; flex: 1; flex-direction: column; padding: 18px 18px 20px; }
+.pagina-presidentes .president-role { margin: 0 0 9px; color: var(--site-wine); font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.pagina-presidentes .president-card h2 { margin: 0 0 12px; color: var(--site-night); font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 800; letter-spacing: .015em; line-height: 1.18; text-transform: uppercase; overflow-wrap: anywhere; }
+.pagina-presidentes .president-description { margin: auto 0 0; color: #626f7c; font-size: .76rem; line-height: 1.65; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+    .pagina-presidentes .page-body { padding: 55px 25px 75px; }
+    .pagina-presidentes .president-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 17px; }
+}
 @media (max-width: 560px) {
-    .pagina-presidentes .president-entry { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
-    .pagina-presidentes .president-entry img,
-    .pagina-presidentes .president-entry > div { grid-column: 2; }
-    .pagina-presidentes .president-entry img { width: min(100%, 240px); }
+    .pagina-presidentes .president-grid { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; }
+    .pagina-presidentes .president-card-body { padding: 16px; }
 }
