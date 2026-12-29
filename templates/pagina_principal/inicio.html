@@ -40,20 +40,28 @@
     <p>Conoce la historia, la organización y las expresiones culturales de la fraternidad a través de su archivo institucional.</p>
 </section>
 
-<nav class="home-index" aria-label="Explorar las páginas institucionales">
-    <a href="{% url 'pagina_historia' %}"><span>01</span><strong>Historia</strong><small>Trayectoria y memoria</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_presidentes' %}"><span>02</span><strong>Presidentes</strong><small>Gestiones registradas</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_personajes' %}"><span>03</span><strong>Personajes</strong><small>Memoria y representación</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_conjuntos' %}"><span>04</span><strong>Conjuntos</strong><small>Conjuntos afiliados</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_bloques' %}"><span>05</span><strong>Bloques</strong><small>Organización fraterna</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_directorio' %}"><span>06</span><strong>Directorio</strong><small>Organización institucional</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_galeria' %}"><span>07</span><strong>Galería</strong><small>Archivo fotográfico</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_noticias' %}"><span>08</span><strong>Noticias</strong><small>Actualidad institucional</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_comunicados' %}"><span>09</span><strong>Comunicados</strong><small>Información pública</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_cancionero' %}"><span>10</span><strong>Cancionero</strong><small>Repertorio musical</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_descargas' %}"><span>11</span><strong>Descargas</strong><small>Documentos y archivos</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-    <a href="{% url 'pagina_contacto' %}"><span>12</span><strong>Contacto</strong><small>Canales oficiales</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
-</nav>
+<section class="home-index-carousel" data-index-carousel aria-label="Accesos a las secciones institucionales">
+    <nav class="home-index" aria-label="Explorar las páginas institucionales">
+        <div class="home-index-track" data-index-track>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_historia' %}"><i class="fas fa-book-open home-index-feature-icon" aria-hidden="true"></i><strong>Historia</strong><small>Trayectoria y memoria</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_presidentes' %}"><i class="fas fa-user-tie home-index-feature-icon" aria-hidden="true"></i><strong>Presidentes</strong><small>Gestiones registradas</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_personajes' %}"><i class="fas fa-theater-masks home-index-feature-icon" aria-hidden="true"></i><strong>Personajes</strong><small>Memoria y representación</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_conjuntos' %}"><i class="fas fa-users home-index-feature-icon" aria-hidden="true"></i><strong>Conjuntos</strong><small>Conjuntos afiliados</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_bloques' %}"><i class="fas fa-th-large home-index-feature-icon" aria-hidden="true"></i><strong>Bloques</strong><small>Organización fraterna</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_directorio' %}"><i class="fas fa-address-book home-index-feature-icon" aria-hidden="true"></i><strong>Directorio</strong><small>Organización institucional</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_galeria' %}"><i class="fas fa-images home-index-feature-icon" aria-hidden="true"></i><strong>Galería</strong><small>Archivo fotográfico</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_noticias' %}"><i class="far fa-newspaper home-index-feature-icon" aria-hidden="true"></i><strong>Noticias</strong><small>Actualidad institucional</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_comunicados' %}"><i class="fas fa-bullhorn home-index-feature-icon" aria-hidden="true"></i><strong>Comunicados</strong><small>Información pública</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_cancionero' %}"><i class="fas fa-music home-index-feature-icon" aria-hidden="true"></i><strong>Cancionero</strong><small>Repertorio musical</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_descargas' %}"><i class="fas fa-download home-index-feature-icon" aria-hidden="true"></i><strong>Descargas</strong><small>Documentos y archivos</small></a>
+            <a class="home-index-slide" data-index-slide href="{% url 'pagina_contacto' %}"><i class="fas fa-envelope home-index-feature-icon" aria-hidden="true"></i><strong>Contacto</strong><small>Canales oficiales</small></a>
+        </div>
+    </nav>
+    <div class="home-index-controls" data-index-controls role="group" aria-label="Controles de accesos" hidden>
+        <button type="button" data-index-previous aria-label="Sección anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" data-index-next aria-label="Siguiente sección"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+</section>
 
 <section class="home-heritage" aria-labelledby="home-heritage-title">
     <img class="home-heritage-photo" src="{% static 'media/pagina_principal/tradicion-morenada.png' %}" alt="">
@@ -68,30 +76,71 @@
     </div>
 </section>
 
-<section class="home-social" aria-labelledby="home-social-title">
-    <img class="home-social-photo" src="{% static 'media/pagina_principal/canales-oficiales.png' %}" alt="Danzarines de la Morenada Central durante el Carnaval de Oruro">
-    <div>
-        <p class="page-eyebrow">Canales oficiales</p>
-        <h2 id="home-social-title">La fraternidad en redes</h2>
+<section class="home-news" aria-labelledby="home-news-title">
+    <div class="home-news-intro">
+        <p class="page-eyebrow">Actualidad institucional</p>
+        <h2 id="home-news-title">Noticias recientes</h2>
+        <p>Publicaciones y comunicados recientes de la Morenada Central.</p>
+        <a class="home-news-all" href="{% url 'pagina_noticias' %}">Ver todas las noticias <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
-    <nav class="social-register" aria-label="Redes sociales oficiales">
-        {% for red in redes_sociales %}
-            <a href="{{ red.url }}" target="_blank" rel="noopener noreferrer">
-                {% with nombre_red=red.nombre|lower %}
-                    {% if nombre_red == "facebook" %}
-                        <i class="fab fa-facebook-f social-brand-icon" aria-hidden="true"></i>
-                    {% elif nombre_red == "instagram" %}
-                        <i class="fab fa-instagram social-brand-icon" aria-hidden="true"></i>
-                    {% elif nombre_red == "tiktok" %}
-                        <i class="fab fa-tiktok social-brand-icon" aria-hidden="true"></i>
-                    {% elif nombre_red == "youtube" %}
-                        <i class="fab fa-youtube social-brand-icon" aria-hidden="true"></i>
-                    {% endif %}
-                {% endwith %}
-                <span>{{ red.nombre }}</span><i class="fas fa-external-link-alt social-external-icon" aria-hidden="true"></i>
-            </a>
-        {% endfor %}
-    </nav>
+    {% if noticias_portada %}
+        <div class="news-carousel" data-news-carousel>
+            <div class="news-carousel-track">
+                {% for noticia in noticias_portada %}
+                    <article
+                        class="news-carousel-slide"
+                        data-news-slide
+                        aria-label="Noticia {{ forloop.counter }} de {{ noticias_portada|length }}"
+                        {% if not forloop.first %}hidden{% endif %}>
+                        <div class="news-carousel-card">
+                            <div class="news-carousel-copy">
+                                <div class="news-carousel-meta">
+                                    <span>{{ noticia.tipo }}</span>
+                                    {% if noticia.fecha %}<time datetime="{{ noticia.fecha|date:'c' }}">{{ noticia.fecha|date:"d/m/Y" }}</time>{% endif %}
+                                </div>
+                                <h3>
+                                    {% if noticia.tipo == "Facebook" and noticia.contenido %}
+                                        {{ noticia.contenido|truncatechars:120 }}
+                                    {% else %}
+                                        {{ noticia.titulo }}
+                                    {% endif %}
+                                </h3>
+                                {% if noticia.contenido and noticia.tipo != "Facebook" %}
+                                    <p>{{ noticia.contenido|truncatechars:260 }}</p>
+                                {% endif %}
+                                {% if noticia.url %}
+                                    <a class="news-carousel-link" href="{{ noticia.url }}" {% if not noticia.descargar %}target="_blank" rel="noopener noreferrer"{% else %}download{% endif %}>
+                                        {{ noticia.texto_enlace }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                            {% if noticia.imagen %}
+                                <img class="news-carousel-image" src="{{ noticia.imagen }}" alt="" loading="lazy">
+                            {% else %}
+                                <div class="news-carousel-image news-carousel-placeholder" aria-hidden="true"><i class="far fa-newspaper"></i></div>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+            {% if noticias_portada|length > 1 %}
+                <div class="news-carousel-controls" data-news-controls hidden>
+                    <span class="news-carousel-position" data-news-position aria-live="polite">1 de {{ noticias_portada|length }}</span>
+                    <button type="button" data-news-previous aria-label="Noticia anterior"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                    <button type="button" data-news-next aria-label="Siguiente noticia"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="home-news-empty" role="status">
+            {% if error_noticias %}
+                <p>No se pudieron cargar las publicaciones recientes. Visita la página de Noticias para consultar los comunicados institucionales.</p>
+            {% else %}
+                <p>No hay noticias recientes disponibles.</p>
+            {% endif %}
+            <a href="{% url 'pagina_noticias' %}">Ir a Noticias <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    {% endif %}
 </section>
 {% endblock %}
 

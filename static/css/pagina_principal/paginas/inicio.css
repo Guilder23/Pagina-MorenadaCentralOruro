@@ -4,13 +4,24 @@
 .pagina-inicio .eyebrow-dark { color: var(--site-gold); }
 .pagina-inicio .home-intro h2 { color: var(--site-gold); }
 .pagina-inicio .home-intro > p { color: rgba(255,255,255,.82); }
-.pagina-inicio .home-index a { min-height: 100px; transition: background-color .2s ease, transform .2s ease; }
-.pagina-inicio .home-index a:hover { background: rgba(6,43,69,.055); transform: translateY(-2px); }
-.pagina-inicio .home-index a > span { color: var(--site-wine); font-weight: 700; }
-.pagina-inicio .home-index-icon { color: var(--site-wine); }
-.pagina-inicio .home-social { border-top: 1px solid rgba(255,255,255,.16); }
+.pagina-inicio .home-index-carousel { position: relative; }
+.pagina-inicio .home-index-carousel.is-carousel { padding-right: clamp(64px, 8vw, 130px); padding-bottom: 38px; padding-left: clamp(64px, 8vw, 130px); }
+.pagina-inicio .home-index-carousel.is-carousel .home-index { padding: 62px 18px 24px; }
+.pagina-inicio .home-index a { min-height: 205px; box-shadow: 0 8px 22px rgba(6,43,69,.11); transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, transform .2s ease; }
+.pagina-inicio .home-index a:hover { border-color: var(--site-wine); color: var(--site-white); background: var(--site-wine); box-shadow: 0 12px 25px rgba(6,43,69,.16); transform: translateY(-3px); }
+.pagina-inicio .home-index a:hover strong { color: var(--site-white); }
+.pagina-inicio .home-index a:hover small { color: rgba(255,255,255,.82); }
+.pagina-inicio .home-index a:hover .home-index-feature-icon { color: var(--site-night); background: var(--site-gold-bright); }
+.pagina-inicio .home-index a:hover .home-index-feature-icon,
+.pagina-inicio .home-index a:focus-visible .home-index-feature-icon { transform: translateY(-4px) scale(1.08); }
+.pagina-inicio .home-index-controls { position: absolute; top: 50%; right: clamp(12px, 2.5vw, 32px); left: clamp(12px, 2.5vw, 32px); z-index: 1; justify-content: space-between; gap: 0; margin-top: 0; pointer-events: none; }
+.pagina-inicio .home-index-controls button { pointer-events: auto; }
 body[data-page-enhanced="inicio"] .home-intro h2 { animation: home-enter .55s ease both; }
 @keyframes home-enter { from { opacity: .35; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 760px) {
-    .pagina-inicio .home-index a { min-height: 92px; }
+    .pagina-inicio .home-index-carousel.is-carousel { padding: 0 54px 39px; }
+    .pagina-inicio .home-index-carousel.is-carousel .home-index { padding: 55px 10px 16px; }
+    .pagina-inicio .home-index-controls { right: 8px; left: 8px; }
+    .pagina-inicio .home-index-controls button { width: 34px; height: 34px; }
+    .pagina-inicio .home-index a { min-height: 190px; }
 }

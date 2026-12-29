@@ -174,6 +174,55 @@ def _comunicados_generales():
     )
 
 
+def _noticias_destacadas():
+    publicaciones_facebook, error_facebook = obtener_publicaciones_facebook()
+    noticias = []
+
+    for publicacion in publicaciones_facebook:
+        contenido = _texto_publico(publicacion.message)
+        if (
+            not contenido
+            and not publicacion.full_picture
+            and not publicacion.permalink_url
+        ):
+            continue
+        noticias.append(
+            SimpleNamespace(
+                tipo="Facebook",
+                titulo="Publicación reciente",
+                contenido=contenido,
+                fecha=publicacion.created_time,
+                imagen=publicacion.full_picture,
+                url=publicacion.permalink_url,
+                texto_enlace="Ver publicación en Facebook",
+                descargar=False,
+            )
+        )
+
+    comunicados = _registros_texto_limpio(
+        _comunicados_generales()[:3], "titulo", "contenido"
+    )
+    for comunicado in comunicados:
+        noticias.append(
+            SimpleNamespace(
+                tipo="Comunicado",
+                titulo=comunicado.titulo,
+                contenido=comunicado.contenido,
+                fecha=comunicado.fecha_publicacion or comunicado.fecha_creacion,
+                imagen="",
+                url=comunicado.adjunto.url if comunicado.adjunto else "",
+                texto_enlace="Descargar comunicado",
+                descargar=True,
+            )
+        )
+
+    noticias.sort(
+        key=lambda noticia: noticia.fecha.date().toordinal() if noticia.fecha else 0,
+        reverse=True,
+    )
+    return noticias[:6], error_facebook
+
+
 def _gestiones_directorio():
     secciones = SeccionDirectorio.objects.prefetch_related("personas")
     return GestionDirectorio.objects.prefetch_related(
@@ -216,12 +265,15 @@ def _directorio_publico():
 
 
 def pagina_principal(request):
+    noticias_portada, error_noticias = _noticias_destacadas()
     return _render_pagina_publica(
         request,
         "pagina_principal/inicio.html",
         "inicio",
         {
             "fotografias_portada": FOTOS_GALERIA,
+            "noticias_portada": noticias_portada,
+            "error_noticias": error_noticias,
         },
     )
 

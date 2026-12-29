@@ -75,7 +75,13 @@ class FacebookFeedTests(TestCase):
 
 
 class PaginaPrincipalTests(TestCase):
-    def test_pagina_principal_es_publica_y_enlaza_a_sus_secciones(self):
+    @patch(
+        "apps.inicio.views.obtener_publicaciones_facebook",
+        return_value=([], False),
+    )
+    def test_pagina_principal_es_publica_y_enlaza_a_sus_secciones(
+        self, _mock_facebook
+    ):
         response = self.client.get(reverse("pagina_principal"))
 
         self.assertEqual(response.status_code, 200)
@@ -87,8 +93,28 @@ class PaginaPrincipalTests(TestCase):
         self.assertContains(response, "Redes sociales oficiales")
         self.assertContains(response, reverse("consulta"))
         self.assertNotContains(response, "Gestión de danzarines")
+        self.assertContains(response, 'class="header-social"')
+        self.assertContains(response, 'class="fab fa-facebook-f"')
+        self.assertContains(response, 'class="fab fa-instagram"')
+        self.assertContains(response, 'class="fab fa-tiktok"')
+        self.assertContains(response, 'class="fab fa-youtube"')
+        self.assertNotContains(response, "fa-id-card")
+        self.assertNotContains(response, "fa-user-shield")
+        self.assertEqual(response.content.count(b'data-index-slide'), 12)
+        self.assertEqual(response.content.count(b'home-index-feature-icon'), 12)
+        self.assertNotContains(response, "home-index-number")
+        self.assertNotContains(response, 'data-index-toggle')
+        self.assertContains(response, 'data-index-controls')
+        self.assertContains(response, 'data-index-previous')
+        self.assertContains(response, 'data-index-next')
 
-    def test_portada_muestra_cinco_fotos_sin_bibliografia_superpuesta(self):
+    @patch(
+        "apps.inicio.views.obtener_publicaciones_facebook",
+        return_value=([], False),
+    )
+    def test_portada_muestra_cinco_fotos_sin_bibliografia_superpuesta(
+        self, _mock_facebook
+    ):
         response = self.client.get(reverse("pagina_principal"))
 
         self.assertEqual(response.content.count(b'data-cover-slide="true"'), 5)
@@ -96,6 +122,35 @@ class PaginaPrincipalTests(TestCase):
         self.assertNotContains(response, "Foto:")
         self.assertNotContains(response, "CC BY 2.0")
         self.assertNotContains(response, "cover-ring")
+
+    @patch("apps.inicio.views.obtener_publicaciones_facebook")
+    def test_inicio_muestra_noticias_en_un_carrusel(self, mock_facebook):
+        mock_facebook.return_value = (
+            [
+                SimpleNamespace(
+                    message="Una noticia de Facebook.",
+                    created_time=None,
+                    permalink_url="https://www.facebook.com/page/posts/3",
+                    full_picture="",
+                )
+            ],
+            False,
+        )
+        Comunicado.objects.create(
+            titulo="Aviso institucional",
+            contenido="Información pública reciente.",
+            estado=Comunicado.Estado.PUBLICADO,
+            destinatario=Comunicado.Destinatario.TODOS,
+            mostrar_en_sitio_publico=True,
+        )
+
+        response = self.client.get(reverse("pagina_principal"))
+
+        self.assertContains(response, 'data-news-carousel')
+        self.assertContains(response, "Una noticia de Facebook.")
+        self.assertContains(response, "Aviso institucional")
+        self.assertContains(response, "Noticia 1 de 2")
+        self.assertContains(response, reverse("pagina_noticias"))
 
     def test_galeria_conserva_creditos_y_licencias(self):
         response = self.client.get(reverse("pagina_galeria"))
@@ -163,11 +218,23 @@ class PaginaPrincipalTests(TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, titulo)
 
-    def test_footer_muestra_copyright_sin_creditos_fotograficos(self):
+    @patch(
+        "apps.inicio.views.obtener_publicaciones_facebook",
+        return_value=([], False),
+    )
+    def test_footer_muestra_copyright_sin_creditos_fotograficos(
+        self, _mock_facebook
+    ):
         response = self.client.get(reverse("pagina_principal"))
 
-        self.assertContains(response, "Fraternidad Morenada Central Oruro")
-        self.assertContains(response, "Oruro - Bolivia")
+        self.assertContains(response, 'class="footer-logo"')
+        self.assertContains(response, "Fraternidad Morenada Central")
+        self.assertContains(response, ">Sitio oficial</a>")
+        self.assertContains(response, ">Área fraterna</a>")
+        self.assertNotContains(response, 'class="footer-location"')
+        self.assertNotContains(response, "fa-globe-americas")
+        self.assertNotContains(response, "fa-user-circle")
+        self.assertNotContains(response, "Oruro - Bolivia")
         self.assertNotContains(response, "Fotografías:")
         self.assertNotContains(response, "Imágenes redimensionadas")
 
@@ -370,7 +437,13 @@ class PaginaPrincipalTests(TestCase):
         self.assertNotContains(response, "Aviso sin aprobar para el sitio")
         self.assertNotContains(response, "Borrador interno")
 
-    def test_pagina_principal_no_muestra_el_panel_interno_a_usuarios_con_sesion(self):
+    @patch(
+        "apps.inicio.views.obtener_publicaciones_facebook",
+        return_value=([], False),
+    )
+    def test_pagina_principal_no_muestra_el_panel_interno_a_usuarios_con_sesion(
+        self, _mock_facebook
+    ):
         user = get_user_model().objects.create_user(
             username="fraterno",
             password="test-password",
