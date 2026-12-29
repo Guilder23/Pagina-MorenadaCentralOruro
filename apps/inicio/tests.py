@@ -88,18 +88,28 @@ class PaginaPrincipalTests(TestCase):
         self.assertContains(response, reverse("consulta"))
         self.assertNotContains(response, "Gestión de danzarines")
 
-    def test_portada_muestra_cinco_fotos_con_creditos_de_licencia(self):
+    def test_portada_muestra_cinco_fotos_sin_bibliografia_superpuesta(self):
         response = self.client.get(reverse("pagina_principal"))
 
         self.assertEqual(response.content.count(b'data-cover-slide="true"'), 5)
-        self.assertContains(response, "CC BY 2.0")
+        self.assertNotContains(response, "Archivo visual")
+        self.assertNotContains(response, "Foto:")
+        self.assertNotContains(response, "CC BY 2.0")
         self.assertNotContains(response, "cover-ring")
 
+    def test_galeria_conserva_creditos_y_licencias(self):
+        response = self.client.get(reverse("pagina_galeria"))
+
+        self.assertContains(response, "Fotografía:")
+        self.assertContains(response, "CC BY 2.0")
+
     def test_pagina_historia_muestra_contenido_institucional_existente(self):
-        Historia.objects.create(
+        historia = Historia.objects.create(
             titulo="Nuestro legado",
             descripcion="<p>Una&nbsp; trayectoria compartida.</p>",
         )
+        historia.foto.name = "historia/archivo-historico.jpg"
+        historia.save(update_fields=["foto"])
         Conjunto.objects.create(
             orden=1,
             nombre="Conjunto Central",
@@ -108,9 +118,24 @@ class PaginaPrincipalTests(TestCase):
 
         response = self.client.get(reverse("pagina_historia"))
 
+        self.assertContains(response, "<h1>Historia</h1>", html=True)
+        self.assertNotContains(response, "Memoria institucional")
+        self.assertContains(response, "Relatos y antecedentes")
         self.assertContains(response, "Una trayectoria compartida.")
+        self.assertContains(response, 'src="/media/historia/archivo-historico.jpg"')
+        self.assertContains(response, "Fotografía que acompaña el relato: Nuestro legado")
         self.assertNotContains(response, "nbsp;")
         self.assertNotContains(response, "Conjunto Central")
+
+    def test_pagina_historia_muestra_el_final_de_relatos_largos(self):
+        Historia.objects.create(
+            titulo="Relato extenso",
+            descripcion=f"{'A' * 3100}FIN DEL RELATO",
+        )
+
+        response = self.client.get(reverse("pagina_historia"))
+
+        self.assertContains(response, "FIN DEL RELATO")
 
     @patch(
         "apps.inicio.views.obtener_publicaciones_facebook",

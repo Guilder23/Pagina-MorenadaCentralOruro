@@ -14,14 +14,10 @@ if (coverCarousel) {
         let pausedByUser = reducedMotion.matches;
         let pointerOverCarousel = false;
         let timerId = null;
-        const title = coverCarousel.querySelector("[data-cover-title]");
-        const author = coverCarousel.querySelector("[data-cover-author]");
-        const license = coverCarousel.querySelector("[data-cover-license]");
         const toggleIcon = toggleButton.querySelector("i");
 
         const renderSlide = (index) => {
             activeIndex = (index + slides.length) % slides.length;
-            const activeSlide = slides[activeIndex];
 
             slides.forEach((slide, slideIndex) => {
                 slide.classList.toggle("is-active", slideIndex === activeIndex);
@@ -34,15 +30,6 @@ if (coverCarousel) {
                 }
             });
 
-            if (title) title.textContent = activeSlide.dataset.title;
-            if (author) {
-                author.textContent = activeSlide.dataset.author;
-                author.href = activeSlide.dataset.source;
-            }
-            if (license) {
-                license.textContent = activeSlide.dataset.license;
-                license.href = activeSlide.dataset.licenseUrl;
-            }
         };
 
         const syncPlayback = () => {

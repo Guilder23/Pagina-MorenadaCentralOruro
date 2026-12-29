@@ -221,7 +221,6 @@ def pagina_principal(request):
         "pagina_principal/inicio.html",
         "inicio",
         {
-            "fotografia_portada": FOTOS_GALERIA[0],
             "fotografias_portada": FOTOS_GALERIA,
         },
     )

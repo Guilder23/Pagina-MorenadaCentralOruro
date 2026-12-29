@@ -1,10 +1,38 @@
 .pagina-historia .history-records { position: relative; }
+.pagina-historia .page-cover-history { min-height: 290px; padding-top: 96px; padding-bottom: 42px; }
+.pagina-historia .page-cover-history > p:last-child {
+    max-width: 640px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: .96rem;
+    line-height: 1.6;
+}
 .pagina-historia .history-record { grid-template-columns: 58px minmax(0, 1fr); gap: 20px; }
-.pagina-historia .history-record > div { max-width: 900px; }
-.pagina-historia .history-record h2 { color: var(--site-night); }
+.pagina-historia .history-record-body { min-width: 0; }
+.pagina-historia .history-record h2 {
+    max-width: 900px;
+    margin-bottom: 22px;
+    color: var(--site-night);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+}
 .pagina-historia .history-record p { font-size: clamp(.94rem, 1.15vw, 1.05rem); line-height: 1.9; }
 .pagina-historia .record-index { color: var(--site-wine); }
+.pagina-historia .history-record-photo { max-width: 900px; margin: 0 0 26px; overflow: hidden; border-radius: 4px; background: #e5e1d8; }
+.pagina-historia .history-record-photo img {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    object-position: center;
+}
 body[data-page-enhanced="historia"] .history-record { animation: archive-enter .4s ease both; }
 @media (max-width: 560px) {
+    .pagina-historia .page-cover-history { min-height: 250px; padding-top: 82px; padding-bottom: 34px; }
     .pagina-historia .history-record { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+    .pagina-historia .history-record h2 { margin-bottom: 16px; }
+    .pagina-historia .history-record-photo { margin-bottom: 20px; }
+    .pagina-historia .history-record-photo img { max-height: 260px; aspect-ratio: 4 / 3; }
+    .pagina-historia .history-record p { font-size: .96rem; line-height: 1.8; }
 }

@@ -8,30 +8,18 @@
 <section class="cover" aria-labelledby="cover-title" data-cover-carousel>
     <div class="cover-slides" aria-hidden="true">
         {% for fotografia in fotografias_portada %}
-            <img class="cover-slide{% if forloop.first %} is-active{% endif %}" src="{% static fotografia.archivo %}" alt="" data-cover-slide="true" data-title="{{ fotografia.titulo }}" data-author="{{ fotografia.autor }}" data-source="{{ fotografia.fuente }}" data-license="{{ fotografia.licencia }}" data-license-url="{{ fotografia.licencia_url }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            <img class="cover-slide{% if forloop.first %} is-active{% endif %}" src="{% static fotografia.archivo %}" alt="" data-cover-slide="true" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
         {% endfor %}
     </div>
     <div class="cover-shade" aria-hidden="true"></div>
-    <div class="cover-ornament" aria-hidden="true">
-        <img src="{% static 'media/logo.png' %}" alt="">
-    </div>
     <div class="cover-content">
         <p class="cover-eyebrow"><span></span> Oruro · Bolivia</p>
         <h1 id="cover-title">Fraternidad<br><em>Morenada Central</em><br>de Oruro</h1>
         <p class="cover-description">Una fraternidad que celebra la tradición, la danza y la memoria cultural de Oruro.</p>
         <div class="cover-actions">
-            <a class="cover-button" href="{% url 'pagina_historia' %}">Conocer la historia <span aria-hidden="true">↗</span></a>
+            <a class="cover-button" href="{% url 'pagina_historia' %}">Conocer la historia <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             <a class="cover-secondary" href="{% url 'pagina_galeria' %}">Explorar la galería</a>
         </div>
-    </div>
-    <div class="cover-caption">
-        <span>Archivo visual · Carnaval de Oruro</span>
-        <strong data-cover-title>{{ fotografia_portada.titulo }}</strong>
-        <small>
-            Foto: <a data-cover-author href="{{ fotografia_portada.fuente }}" target="_blank" rel="noopener noreferrer">{{ fotografia_portada.autor }}</a>
-            · <a data-cover-license href="{{ fotografia_portada.licencia_url }}" target="_blank" rel="noopener noreferrer">{{ fotografia_portada.licencia }}</a>
-            · Redimensionada para la web
-        </small>
     </div>
     <div class="cover-carousel-controls" role="group" aria-label="Controles del carrusel de portada" hidden>
         <button class="cover-carousel-toggle" type="button" data-cover-toggle aria-label="Pausar carrusel" aria-pressed="false" title="Pausar carrusel">
@@ -53,18 +41,18 @@
 </section>
 
 <nav class="home-index" aria-label="Explorar las páginas institucionales">
-    <a href="{% url 'pagina_historia' %}"><span>01</span><strong>Historia</strong><small>Trayectoria y memoria</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_presidentes' %}"><span>02</span><strong>Presidentes</strong><small>Gestiones registradas</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_personajes' %}"><span>03</span><strong>Personajes</strong><small>Memoria y representación</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_conjuntos' %}"><span>04</span><strong>Conjuntos</strong><small>Conjuntos afiliados</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_bloques' %}"><span>05</span><strong>Bloques</strong><small>Organización fraterna</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_directorio' %}"><span>06</span><strong>Directorio</strong><small>Organización institucional</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_galeria' %}"><span>07</span><strong>Galería</strong><small>Archivo fotográfico</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_noticias' %}"><span>08</span><strong>Noticias</strong><small>Actualidad institucional</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_comunicados' %}"><span>09</span><strong>Comunicados</strong><small>Información pública</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_cancionero' %}"><span>10</span><strong>Cancionero</strong><small>Repertorio musical</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_descargas' %}"><span>11</span><strong>Descargas</strong><small>Documentos y archivos</small><b aria-hidden="true">↗</b></a>
-    <a href="{% url 'pagina_contacto' %}"><span>12</span><strong>Contacto</strong><small>Canales oficiales</small><b aria-hidden="true">↗</b></a>
+    <a href="{% url 'pagina_historia' %}"><span>01</span><strong>Historia</strong><small>Trayectoria y memoria</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_presidentes' %}"><span>02</span><strong>Presidentes</strong><small>Gestiones registradas</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_personajes' %}"><span>03</span><strong>Personajes</strong><small>Memoria y representación</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_conjuntos' %}"><span>04</span><strong>Conjuntos</strong><small>Conjuntos afiliados</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_bloques' %}"><span>05</span><strong>Bloques</strong><small>Organización fraterna</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_directorio' %}"><span>06</span><strong>Directorio</strong><small>Organización institucional</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_galeria' %}"><span>07</span><strong>Galería</strong><small>Archivo fotográfico</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_noticias' %}"><span>08</span><strong>Noticias</strong><small>Actualidad institucional</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_comunicados' %}"><span>09</span><strong>Comunicados</strong><small>Información pública</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_cancionero' %}"><span>10</span><strong>Cancionero</strong><small>Repertorio musical</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_descargas' %}"><span>11</span><strong>Descargas</strong><small>Documentos y archivos</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
+    <a href="{% url 'pagina_contacto' %}"><span>12</span><strong>Contacto</strong><small>Canales oficiales</small><i class="fas fa-arrow-right home-index-icon" aria-hidden="true"></i></a>
 </nav>
 
 <section class="home-heritage" aria-labelledby="home-heritage-title">
@@ -74,7 +62,7 @@
         <h2 id="home-heritage-title">La tradición morenada<br>se vive en Oruro</h2>
         <p>Una fraternidad que conserva su historia, honra a sus danzarines y transmite de generación en generación la identidad cultural del Carnaval de Oruro.</p>
         <div class="home-heritage-actions">
-            <a class="cover-button" href="{% url 'pagina_galeria' %}">Ver galería <span aria-hidden="true">↗</span></a>
+            <a class="cover-button" href="{% url 'pagina_galeria' %}">Ver galería <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             <a class="cover-secondary" href="{% url 'pagina_historia' %}">Conocer nuestra historia</a>
         </div>
     </div>
@@ -89,7 +77,18 @@
     <nav class="social-register" aria-label="Redes sociales oficiales">
         {% for red in redes_sociales %}
             <a href="{{ red.url }}" target="_blank" rel="noopener noreferrer">
-                <span>{{ red.nombre }}</span><b aria-hidden="true">↗</b>
+                {% with nombre_red=red.nombre|lower %}
+                    {% if nombre_red == "facebook" %}
+                        <i class="fab fa-facebook-f social-brand-icon" aria-hidden="true"></i>
+                    {% elif nombre_red == "instagram" %}
+                        <i class="fab fa-instagram social-brand-icon" aria-hidden="true"></i>
+                    {% elif nombre_red == "tiktok" %}
+                        <i class="fab fa-tiktok social-brand-icon" aria-hidden="true"></i>
+                    {% elif nombre_red == "youtube" %}
+                        <i class="fab fa-youtube social-brand-icon" aria-hidden="true"></i>
+                    {% endif %}
+                {% endwith %}
+                <span>{{ red.nombre }}</span><i class="fas fa-external-link-alt social-external-icon" aria-hidden="true"></i>
             </a>
         {% endfor %}
     </nav>

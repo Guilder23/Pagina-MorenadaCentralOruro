@@ -8,7 +8,6 @@
 <section class="page-cover page-cover-history">
     <img class="page-cover-photo" src="{% static fotografia_seccion.archivo %}" alt="" fetchpriority="high">
     <span class="page-cover-shade" aria-hidden="true"></span>
-    <p class="page-eyebrow">Memoria institucional</p>
     <h1>Historia</h1>
     <p>Relatos y antecedentes de la Fraternidad Morenada Central de Oruro, desde el archivo institucional.</p>
 </section>
@@ -17,11 +16,16 @@
     <div class="page-section-mark"><span>01</span><span>Archivo histórico</span></div>
     <div class="history-records">
         {% for historia in historias %}
-            <article class="history-record">
+            <article class="history-record{% if historia.foto %} has-photo{% endif %}">
                 <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                <div>
+                <div class="history-record-body">
                     <h2>{{ historia.titulo }}</h2>
-                    <p>{{ historia.descripcion|truncatechars:3000|linebreaksbr }}</p>
+                    {% if historia.foto %}
+                        <figure class="history-record-photo">
+                            <img src="{{ historia.foto.url }}" alt="Fotografía que acompaña el relato: {{ historia.titulo }}" loading="lazy">
+                        </figure>
+                    {% endif %}
+                    <p>{{ historia.descripcion|linebreaksbr }}</p>
                 </div>
             </article>
         {% empty %}

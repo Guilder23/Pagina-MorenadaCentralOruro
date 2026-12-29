@@ -16,11 +16,6 @@
 
 <header class="site-header{% if pagina_portada %} site-header-cover{% endif %}">
     <div class="header-upper">
-        <a class="site-brand" href="{% url 'pagina_principal' %}" aria-label="Morenada Central de Oruro, inicio">
-            <img src="{% static 'media/logo.png' %}" alt="">
-            <span class="brand-wordmark">Morenada Central</span>
-            <span class="brand-location">Oruro · Bolivia</span>
-        </a>
         <div class="header-utilities">
             <span class="utility-location">Fraternidad Morenada Central de Oruro</span>
             <a href="{% url 'consulta' %}">Consulta de habilitación</a>
@@ -28,6 +23,11 @@
         </div>
     </div>
     <div class="header-lower">
+        <a class="site-brand" href="{% url 'pagina_principal' %}" aria-label="Morenada Central de Oruro, inicio">
+            <img src="{% static 'media/logo.png' %}" alt="">
+            <span class="brand-wordmark">Morenada Central</span>
+            <span class="brand-location">Oruro · Bolivia</span>
+        </a>
         <nav class="site-nav" aria-label="Navegación principal">
             <a href="{% url 'pagina_principal' %}" {% if seccion_actual == 'inicio' %}aria-current="page"{% endif %}>Inicio</a>
             <details class="nav-dropdown">

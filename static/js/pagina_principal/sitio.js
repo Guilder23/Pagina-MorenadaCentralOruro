@@ -1,5 +1,41 @@
 const mobileNavigation = document.querySelector(".mobile-nav");
 const desktopDropdowns = document.querySelectorAll(".site-nav .nav-dropdown");
+const siteHeader = document.querySelector(".site-header");
+
+if (siteHeader) {
+    let previousScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+        const currentScrollY = window.scrollY;
+        const scrollDifference = currentScrollY - previousScrollY;
+        const navigationIsOpen = Boolean(mobileNavigation && mobileNavigation.open)
+            || Array.from(desktopDropdowns).some((dropdown) => dropdown.open);
+
+        if (currentScrollY < 80) {
+            siteHeader.classList.remove("is-hidden", "is-fixed");
+            previousScrollY = currentScrollY;
+            return;
+        }
+
+        if (navigationIsOpen) {
+            if (siteHeader.classList.contains("site-header-cover")) {
+                siteHeader.classList.add("is-fixed");
+            }
+            siteHeader.classList.remove("is-hidden");
+        } else if (Math.abs(scrollDifference) < 6) {
+            return;
+        } else if (scrollDifference < 0) {
+            if (siteHeader.classList.contains("site-header-cover")) {
+                siteHeader.classList.add("is-fixed");
+            }
+            siteHeader.classList.remove("is-hidden");
+        } else {
+            siteHeader.classList.add("is-hidden");
+        }
+
+        previousScrollY = currentScrollY;
+    }, { passive: true });
+}
 
 desktopDropdowns.forEach((dropdown) => {
     dropdown.addEventListener("toggle", () => {
