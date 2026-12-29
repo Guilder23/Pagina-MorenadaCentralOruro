@@ -1,13 +1,28 @@
-.pagina-personajes .character-archive { gap: 50px 38px; }
-.pagina-personajes .character-entry { padding-top: 24px; }
-.pagina-personajes .character-entry img { aspect-ratio: 4 / 5; object-position: center 30%; }
-.pagina-personajes .character-entry h2 { color: var(--site-night); }
-.pagina-personajes .character-entry p { font-size: .88rem; line-height: 1.85; }
-body[data-page-enhanced="personajes"] .character-entry { animation: archive-enter .4s ease both; }
-@media (max-width: 640px) {
-    .pagina-personajes .character-entry { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); }
+.pagina-personajes .character-timeline { position: relative; display: grid; grid-template-columns: 1fr; gap: 30px; max-width: 1200px; margin: 0 auto; }
+.pagina-personajes .character-timeline::before { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(180deg, transparent, rgba(23,73,99,.28) 5%, rgba(23,73,99,.28) 95%, transparent); content: ""; transform: translateX(-50%); }
+.pagina-personajes .character-timeline-entry { position: relative; display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); }
+.pagina-personajes .character-timeline-marker { position: absolute; z-index: 1; top: 24px; left: 50%; display: grid; width: 42px; height: 42px; place-items: center; border: 5px solid var(--site-paper); border-radius: 50%; color: #fff; background: var(--site-wine); box-shadow: 0 0 0 1px rgba(23,73,99,.2), 0 5px 12px rgba(6,43,69,.15); font-size: .68rem; font-weight: 700; transform: translateX(-50%); }
+.pagina-personajes .character-timeline-card { display: grid; min-height: 100%; grid-column: 1; grid-template-columns: minmax(125px, .68fr) minmax(0, 1fr); overflow: hidden; border: 1px solid #e2e7eb; border-radius: 13px; background: #fff; box-shadow: 0 10px 24px rgba(6,43,69,.08); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.pagina-personajes .character-timeline-entry:nth-child(even) .character-timeline-card { grid-column: 3; }
+.pagina-personajes .character-timeline-entry:hover .character-timeline-card { transform: translateY(-3px); border-color: rgba(244,189,67,.7); box-shadow: 0 15px 28px rgba(6,43,69,.12); }
+.pagina-personajes .character-timeline-photo { display: block; width: 100%; height: 100%; min-height: 250px; max-height: 380px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+.pagina-personajes .character-timeline-placeholder { display: grid; min-height: 250px; place-items: center; color: rgba(6,43,69,.55); background: linear-gradient(145deg, #edf1f4, #dce5eb); font-size: 3rem; }
+.pagina-personajes .character-timeline-copy { align-self: center; min-width: 0; padding: 24px; }
+.pagina-personajes .character-timeline-copy h2 { margin: 0 0 12px; color: var(--site-night); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.65rem, 2.4vw, 2.25rem); font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+.pagina-personajes .character-timeline-copy p { margin: 0; color: #62645e; font-size: .77rem; line-height: 1.8; }
+body[data-page-enhanced="personajes"] .character-timeline-entry { animation: archive-enter .4s ease both; }
+@media (max-width: 760px) {
+    .pagina-personajes .character-timeline { gap: 20px; }
+    .pagina-personajes .character-timeline::before { left: 17px; transform: none; }
+    .pagina-personajes .character-timeline-entry { grid-template-columns: 34px minmax(0, 1fr); }
+    .pagina-personajes .character-timeline-marker { left: 17px; transform: translateX(-50%); }
+    .pagina-personajes .character-timeline-entry:nth-child(n) .character-timeline-card { grid-column: 2; }
+    .pagina-personajes .character-timeline-card { grid-template-columns: minmax(120px, .55fr) minmax(0, 1fr); }
+    .pagina-personajes .character-timeline-copy { padding: 20px; }
 }
-@media (max-width: 460px) {
-    .pagina-personajes .character-entry { grid-template-columns: 1fr; }
-    .pagina-personajes .character-entry img { width: min(100%, 320px); }
+@media (max-width: 520px) {
+    .pagina-personajes .character-timeline-card { grid-template-columns: 1fr; }
+    .pagina-personajes .character-timeline-photo { height: clamp(180px, 55vw, 260px); min-height: 0; max-height: none; aspect-ratio: auto; }
+    .pagina-personajes .character-timeline-placeholder { min-height: 170px; }
+    .pagina-personajes .character-timeline-copy { padding: 18px; }
 }

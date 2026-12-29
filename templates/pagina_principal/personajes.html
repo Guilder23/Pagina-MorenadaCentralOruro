@@ -14,16 +14,20 @@
 </section>
 
 <section class="page-body">
-    <div class="character-archive">
+    <div class="character-timeline">
         {% for personaje in personajes %}
-            <article class="character-entry{% if not personaje.foto %} no-photo{% endif %}">
-                {% if personaje.foto %}
-                    <img src="{{ personaje.foto.url }}" alt="Imagen de {{ personaje.nombre }}" loading="lazy">
-                {% endif %}
-                <div>
-                    <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                    <h2>{{ personaje.nombre }}</h2>
-                    <p>{{ personaje.historia|linebreaksbr }}</p>
+            <article class="character-timeline-entry">
+                <span class="character-timeline-marker" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+                <div class="character-timeline-card">
+                    {% if personaje.foto %}
+                        <img class="character-timeline-photo" src="{{ personaje.foto.url }}" alt="Imagen de {{ personaje.nombre }}" loading="lazy">
+                    {% else %}
+                        <div class="character-timeline-placeholder" aria-hidden="true"><i class="fas fa-user" aria-hidden="true"></i></div>
+                    {% endif %}
+                    <div class="character-timeline-copy">
+                        <h2>{{ personaje.nombre }}</h2>
+                        <p>{{ personaje.historia|linebreaksbr }}</p>
+                    </div>
                 </div>
             </article>
         {% empty %}

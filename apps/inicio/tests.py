@@ -380,6 +380,11 @@ class PaginaPrincipalTests(TestCase):
                     self.assertContains(response, 'class="president-card"')
                     self.assertContains(response, 'class="president-period">Periodo de prueba</span>')
                     self.assertContains(response, 'class="president-card-placeholder"')
+                if nombre_url == "pagina_personajes":
+                    self.assertContains(response, 'class="character-timeline"')
+                    self.assertContains(response, 'class="character-timeline-entry"')
+                    self.assertContains(response, 'class="character-timeline-marker"')
+                    self.assertContains(response, 'class="character-timeline-placeholder"')
                 if nombre_url == "pagina_directorio":
                     self.assertContains(response, 'class="directory-term-header')
                     self.assertContains(response, "2026 – 2028")
