@@ -90,6 +90,7 @@ class PaginaPrincipalTests(TestCase):
         self.assertContains(response, reverse("pagina_galeria"))
         self.assertContains(response, reverse("pagina_presidentes"))
         self.assertContains(response, reverse("pagina_comunicados"))
+        self.assertNotContains(response, reverse("pagina_bloques"))
         self.assertContains(response, "Redes sociales oficiales")
         self.assertContains(response, reverse("consulta"))
         self.assertNotContains(response, "Gestión de danzarines")
@@ -100,8 +101,8 @@ class PaginaPrincipalTests(TestCase):
         self.assertContains(response, 'class="fab fa-youtube"')
         self.assertNotContains(response, "fa-id-card")
         self.assertNotContains(response, "fa-user-shield")
-        self.assertEqual(response.content.count(b'data-index-slide'), 12)
-        self.assertEqual(response.content.count(b'home-index-feature-icon'), 12)
+        self.assertEqual(response.content.count(b'data-index-slide'), 11)
+        self.assertEqual(response.content.count(b'home-index-feature-icon'), 11)
         self.assertNotContains(response, "home-index-number")
         self.assertNotContains(response, 'data-index-toggle')
         self.assertContains(response, 'data-index-controls')
@@ -422,8 +423,41 @@ class PaginaPrincipalTests(TestCase):
         self.assertContains(detalle, "<p>I</p>", html=True)
         self.assertContains(detalle, "<p>Verso uno<br>Verso dos</p>", html=True)
         self.assertContains(detalle, "<p>II</p>", html=True)
+        self.assertContains(detalle, 'class="song-author"')
+        self.assertContains(detalle, "Autor de prueba")
         self.assertNotContains(detalle, "site-header")
         self.assertNotContains(detalle, "<audio")
+
+    def test_detalle_publico_muestra_audio_guardado_o_enlazado(self):
+        archivo = Cancion.objects.create(
+            titulo="Audio guardado",
+            letra="Letra.",
+            categoria="otro",
+            audio="cancionero/audios/audio-guardado.mp3",
+        )
+        enlace = Cancion.objects.create(
+            titulo="Audio enlazado",
+            letra="Letra.",
+            categoria="otro",
+            autor="Autor del audio",
+            audio_url="https://example.com/cancion.mp3",
+        )
+
+        detalle_archivo = self.client.get(
+            reverse("pagina_detalle_cancion", args=[archivo.pk])
+        )
+        detalle_enlace = self.client.get(
+            reverse("pagina_detalle_cancion", args=[enlace.pk])
+        )
+
+        self.assertContains(detalle_archivo, '<audio class="song-audio"', html=False)
+        self.assertContains(detalle_archivo, f'src="{archivo.audio.url}"')
+        self.assertContains(detalle_archivo, "controls")
+        self.assertContains(detalle_enlace, '<audio class="song-audio"', html=False)
+        self.assertContains(detalle_enlace, 'src="https://example.com/cancion.mp3"')
+        self.assertContains(detalle_enlace, "Autor del audio")
+        self.assertContains(detalle_enlace, "Escuchar canción")
+        self.assertContains(detalle_enlace, "controls")
 
     def test_detalle_publico_no_muestra_canciones_inhabilitadas_y_limpia_html(self):
         cancion = Cancion.objects.create(

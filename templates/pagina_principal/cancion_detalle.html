@@ -16,6 +16,23 @@
         <a class="song-back" href="{% url 'pagina_cancionero' %}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al cancionero</a>
         <article>
             <h1>{{ cancion.titulo }}</h1>
+            {% if cancion.autor %}
+                <p class="song-author"><i class="fas fa-pen-nib" aria-hidden="true"></i><span>Autor: {{ cancion.autor }}</span></p>
+            {% endif %}
+            {% if cancion.audio or cancion.audio_url %}
+                <section class="song-audio-panel" aria-label="Reproductor de audio">
+                    <p class="song-audio-heading"><i class="fas fa-music" aria-hidden="true"></i> Escuchar canción</p>
+                    {% if cancion.audio %}
+                        <audio class="song-audio" src="{{ cancion.audio.url }}" controls preload="none">
+                            Tu navegador no admite la reproducción de audio.
+                        </audio>
+                    {% else %}
+                        <audio class="song-audio" src="{{ cancion.audio_url }}" controls preload="none">
+                            Tu navegador no admite la reproducción de audio.
+                        </audio>
+                    {% endif %}
+                </section>
+            {% endif %}
             <div class="song-lyrics">{{ letra_html }}</div>
         </article>
     </main>
