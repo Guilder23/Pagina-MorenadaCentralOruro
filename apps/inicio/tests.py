@@ -385,6 +385,11 @@ class PaginaPrincipalTests(TestCase):
                     self.assertContains(response, 'class="character-timeline-entry"')
                     self.assertContains(response, 'class="character-timeline-marker"')
                     self.assertContains(response, 'class="character-timeline-placeholder"')
+                if nombre_url == "pagina_conjuntos":
+                    self.assertContains(response, 'class="ensemble-grid"')
+                    self.assertContains(response, 'class="ensemble-card"')
+                    self.assertContains(response, 'class="ensemble-order">Orden 1</span>')
+                    self.assertContains(response, 'class="ensemble-card-placeholder"')
                 if nombre_url == "pagina_directorio":
                     self.assertContains(response, 'class="directory-term-header')
                     self.assertContains(response, "2026 – 2028")

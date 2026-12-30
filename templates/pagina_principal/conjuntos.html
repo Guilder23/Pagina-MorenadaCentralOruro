@@ -14,19 +14,23 @@
 </section>
 
 <section class="page-body">
-    <div class="ensemble-list">
+    <div class="ensemble-grid">
         {% for conjunto in conjuntos %}
-            <article class="ensemble-entry{% if not conjunto.foto %} no-photo{% endif %}">
-                <span class="record-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                {% if conjunto.foto %}
-                    <img src="{{ conjunto.foto.url }}" alt="Imagen de {{ conjunto.nombre }}" loading="lazy">
-                {% endif %}
-                <div>
-                    <p class="record-period">Orden {{ conjunto.orden }}</p>
+            <article class="ensemble-card">
+                <div class="ensemble-card-visual">
+                    {% if conjunto.foto %}
+                        <img class="ensemble-card-photo" src="{{ conjunto.foto.url }}" alt="Imagen de {{ conjunto.nombre }}" loading="lazy">
+                    {% else %}
+                        <div class="ensemble-card-placeholder" aria-hidden="true"><i class="fas fa-users"></i></div>
+                    {% endif %}
+                    <span class="ensemble-order">Orden {{ conjunto.orden }}</span>
+                </div>
+                <div class="ensemble-card-body">
+                    <p class="ensemble-card-label">Conjunto afiliado</p>
                     <h2>{{ conjunto.nombre }}</h2>
-                    <p>{{ conjunto.historia|linebreaksbr }}</p>
+                    <p class="ensemble-card-description">{{ conjunto.historia|linebreaksbr }}</p>
                     {% if conjunto.enlace %}
-                        <a class="text-link" href="{{ conjunto.enlace }}" target="_blank" rel="noopener noreferrer">Sitio o canal del conjunto <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                        <a class="ensemble-card-link" href="{{ conjunto.enlace }}" target="_blank" rel="noopener noreferrer">Sitio o canal del conjunto <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
                     {% endif %}
                 </div>
             </article>

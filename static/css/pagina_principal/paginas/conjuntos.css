@@ -1,12 +1,24 @@
-.pagina-conjuntos .ensemble-list { max-width: 1120px; }
-.pagina-conjuntos .ensemble-entry { grid-template-columns: 44px minmax(160px, 250px) minmax(0, 1fr); gap: 26px; padding: 34px 0; }
-.pagina-conjuntos .ensemble-entry img { aspect-ratio: 4 / 3; object-fit: cover; }
-.pagina-conjuntos .ensemble-entry h2 { font-size: clamp(1.85rem, 3vw, 2.6rem); }
-.pagina-conjuntos .ensemble-entry > div > p:not(.record-period) { font-size: .88rem; line-height: 1.85; }
-body[data-page-enhanced="conjuntos"] .ensemble-entry { animation: archive-enter .4s ease both; }
+.pagina-conjuntos .page-body { padding-right: clamp(24px, 5vw, 80px); padding-left: clamp(24px, 5vw, 80px); }
+.pagina-conjuntos .ensemble-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; max-width: 1280px; margin: 0 auto; }
+.pagina-conjuntos .ensemble-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #e2e7eb; border-radius: 13px; background: #fff; box-shadow: 0 10px 24px rgba(6,43,69,.08); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.pagina-conjuntos .ensemble-card:hover { transform: translateY(-4px); border-color: rgba(244,189,67,.8); box-shadow: 0 16px 30px rgba(6,43,69,.14); }
+.pagina-conjuntos .ensemble-card-visual { position: relative; overflow: hidden; aspect-ratio: 1; background: #dce5eb; }
+.pagina-conjuntos .ensemble-card-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .35s ease; }
+.pagina-conjuntos .ensemble-card:hover .ensemble-card-photo { transform: scale(1.04); }
+.pagina-conjuntos .ensemble-card-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: rgba(6,43,69,.55); background: linear-gradient(145deg, #edf1f4, #dce5eb); font-size: 3rem; }
+.pagina-conjuntos .ensemble-order { position: absolute; top: 11px; right: 11px; max-width: calc(100% - 22px); padding: 7px 9px; overflow-wrap: anywhere; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; color: #fff; background: rgba(6,43,69,.76); box-shadow: 0 5px 14px rgba(6,43,69,.16); font-size: .62rem; font-weight: 700; line-height: 1.25; text-align: center; }
+.pagina-conjuntos .ensemble-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 16px 17px 18px; }
+.pagina-conjuntos .ensemble-card-label { margin: 0 0 7px; color: var(--site-wine); font-size: .57rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.pagina-conjuntos .ensemble-card h2 { margin: 0 0 10px; color: var(--site-night); font-family: 'Inter', system-ui, sans-serif; font-size: clamp(.95rem, 1.1vw, 1.08rem); font-weight: 800; line-height: 1.2; text-transform: uppercase; overflow-wrap: anywhere; }
+.pagina-conjuntos .ensemble-card-description { width: 100%; margin: 0; color: #626f7c; font-size: .72rem; line-height: 1.65; overflow-wrap: anywhere; }
+.pagina-conjuntos .ensemble-card-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 13px; color: var(--site-wine); font-size: .68rem; font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; }
+.pagina-conjuntos .ensemble-card-link:hover { color: var(--site-night); }
+body[data-page-enhanced="conjuntos"] .ensemble-card { animation: archive-enter .4s ease both; }
+@media (max-width: 760px) {
+    .pagina-conjuntos .page-body { padding: 55px 25px 75px; }
+    .pagina-conjuntos .ensemble-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 17px; }
+}
 @media (max-width: 560px) {
-    .pagina-conjuntos .ensemble-entry { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
-    .pagina-conjuntos .ensemble-entry img,
-    .pagina-conjuntos .ensemble-entry > div { grid-column: 2; }
-    .pagina-conjuntos .ensemble-entry img { width: min(100%, 280px); }
+    .pagina-conjuntos .ensemble-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+    .pagina-conjuntos .ensemble-card-body { padding: 14px; }
 }
